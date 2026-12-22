@@ -22,6 +22,7 @@ import {
   StyledTabActions,
   StyledTabListWrapper,
 } from './TabGroup.styled';
+import { escapeHtml } from '~/entrypoints/common/utils';
 
 type TabGroupProps = GroupItem & {
   canDrag?: boolean;
@@ -75,10 +76,10 @@ function TabGroup({
     return $fmt({
       id: 'home.removeDesc',
       values: {
-        type: `${typeName}${` <strong>[${groupName}]</strong>`}`,
+        type: `${typeName}${` <strong>[${escapeHtml(groupName)}]</strong>`}`,
       },
     });
-  }, [$fmt]);
+  }, [$fmt, groupName]);
 
   // 已选择的tabItem数组
   const selectedTabs = useMemo(() => {

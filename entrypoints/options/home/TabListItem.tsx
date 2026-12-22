@@ -25,7 +25,7 @@ import {
 } from '~/entrypoints/common/components/OpenModeMenu';
 import { TagItem, GroupItem, TabItem } from '~/entrypoints/types';
 import type { ModifierKeys } from '~/entrypoints/common/utils/click';
-import { classNames, getOSInfo } from '~/entrypoints/common/utils';
+import { classNames, escapeHtml, getOSInfo } from '~/entrypoints/common/utils';
 import { settingsUtils } from '~/entrypoints/common/storage';
 import { StyledActionIconBtn } from '~/entrypoints/common/style/Common.styled';
 import { ENUM_COLORS, ENUM_SETTINGS_PROPS } from '~/entrypoints/common/constants';
@@ -136,7 +136,7 @@ export default memo(function TabListItem({
           'home.tab',
         )}${` <div style="display: inline-flex; align-items: center; font-weight: bold;">
           [<strong style="display: inline-block; max-width: 280px" class="ellipsis">
-            ${tab.title}</strong>
+            ${escapeHtml(tab.title)}</strong>
           ]</div>
         `}`,
       },

@@ -15,6 +15,7 @@ import type {
 } from '~/entrypoints/types';
 
 import { settingsUtils, snapshotUtils, tabListUtils, stateUtils } from './storage';
+import { ensureContentUi } from './contentUi';
 import {
   ENUM_SETTINGS_PROPS,
   defaultLanguage,
@@ -64,6 +65,12 @@ export async function sendTabMessage(
     const currentTab = currentTabs?.[0];
 
     if (currentTab?.id) {
+      // 内容页 UI 改为按需注入：发送前先确保当前标签页已挂载
+      const uiReady = await ensureContentUi(currentTab.id);
+      if (!uiReady) {
+        errorCallback?.();
+        return;
+      }
       try {
         const res = await browser.tabs.sendMessage(currentTab?.id, { msgType, data });
         console.log('browser.tabs.sendMessage__result', res);

@@ -19,7 +19,7 @@ import {
   UNNAMED_GROUP,
   ENUM_SETTINGS_PROPS,
 } from '~/entrypoints/common/constants';
-import { classNames } from '~/entrypoints/common/utils';
+import { classNames, escapeHtml } from '~/entrypoints/common/utils';
 import { useIntlUtls } from '~/entrypoints/common/hooks/global';
 import { tabListUtils, settingsUtils } from '~/entrypoints/common/storage';
 import DndComponent, {
@@ -169,10 +169,10 @@ function TabGroup({
     return $fmt({
       id: 'home.removeDesc',
       values: {
-        type: `${typeName}${` <strong>[${groupName}]</strong>`}`,
+        type: `${typeName}${` <strong>[${escapeHtml(groupName)}]</strong>`}`,
       },
     });
-  }, [$fmt]);
+  }, [$fmt, groupName]);
 
   // 快捷选择，起始位置
   const [quickSelectedTabIds, setQuickSelectedTabIds] = useState<string[]>([]);

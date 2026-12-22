@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  escapeHtml,
   filterEmoji,
   filter4ByteChars,
   filterMySQLSpecialChars,
@@ -101,5 +102,22 @@ describe('sanitizeContent', () => {
 
   it('keeps clean text unchanged', () => {
     expect(sanitizeContent('hello world 123')).toBe('hello world 123');
+  });
+});
+
+describe('escapeHtml', () => {
+  it('escapes HTML special characters', () => {
+    expect(escapeHtml(`<img src=x onerror="alert('1')">&`)).toBe(
+      '&lt;img src=x onerror=&quot;alert(&#39;1&#39;)&quot;&gt;&amp;',
+    );
+  });
+
+  it('keeps plain text unchanged', () => {
+    expect(escapeHtml('NiceTab 标签页 123')).toBe('NiceTab 标签页 123');
+  });
+
+  it('returns empty string for null or undefined', () => {
+    expect(escapeHtml(undefined)).toBe('');
+    expect(escapeHtml(null)).toBe('');
   });
 });

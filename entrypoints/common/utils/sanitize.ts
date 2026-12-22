@@ -56,7 +56,27 @@ export function sanitizeContent(content: string, replacement: string = ''): stri
   return result;
 }
 
+const HTML_ESCAPE_MAP: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
+
+/**
+ * 转义 HTML 特殊字符，用于把标签页标题等不可信文本拼接进 HTML 字符串
+ * （如 dangerouslySetInnerHTML），防止 HTML 注入
+ * @param content 需要转义的字符串
+ * @returns 转义后的字符串
+ */
+export function escapeHtml(content: string | null | undefined): string {
+  if (content === null || content === undefined) return '';
+  return String(content).replace(/[&<>"']/g, ch => HTML_ESCAPE_MAP[ch]);
+}
+
 export default {
+  escapeHtml,
   filterEmoji,
   filter4ByteChars,
   filterMySQLSpecialChars,

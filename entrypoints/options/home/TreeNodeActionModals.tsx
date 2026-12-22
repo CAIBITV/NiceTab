@@ -6,6 +6,7 @@ import { ENUM_SETTINGS_PROPS } from '~/entrypoints/common/constants';
 import MoveToModal from './MoveToModal';
 import useMoveTo from './hooks/moveTo';
 import type { RenderTreeNodeActionProps, MoveToCallbackProps } from './types';
+import { escapeHtml } from '~/entrypoints/common/utils';
 
 const { CONFIRM_BEFORE_DELETING_GROUPS } = ENUM_SETTINGS_PROPS;
 
@@ -84,7 +85,7 @@ export function RemoveActionModal({
     return $fmt({
       id: 'home.removeDesc',
       values: {
-        type: `${typeName}${node?.title ? ` <strong>[${node.title}]</strong>` : ''}`,
+        type: `${typeName}${node?.title ? ` <strong>[${escapeHtml(node.title)}]</strong>` : ''}`,
       },
     });
   }, [actionParams?.node]);

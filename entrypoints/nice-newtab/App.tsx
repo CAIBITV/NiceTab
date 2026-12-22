@@ -6,7 +6,12 @@ import { ThemeProvider } from 'styled-components';
 import type { LocaleKeys } from '~/entrypoints/common/locale';
 import { settingsUtils, tabListUtils } from '~/entrypoints/common/storage';
 import type { TabItem } from '~/entrypoints/types';
-import { getRandomId, pick, sendRuntimeMessage } from '~/entrypoints/common/utils';
+import {
+  escapeHtml,
+  getRandomId,
+  pick,
+  sendRuntimeMessage,
+} from '~/entrypoints/common/utils';
 import { initFaviconApiData } from '~/entrypoints/common/utils/favicon';
 import { GlobalContext, useIntlUtls } from '~/entrypoints/common/hooks/global';
 import { openAdminRoutePage } from '~/entrypoints/common/tabs';
@@ -144,7 +149,7 @@ export default function App() {
             'home.tab',
           )}${` <div style="display: inline-flex; align-items: center; font-weight: bold;">
           [<strong style="display: inline-block; max-width: 280px" class="ellipsis">
-            ${tab.title}</strong>
+            ${escapeHtml(tab.title)}</strong>
           ]</div>
         `}`,
         },
