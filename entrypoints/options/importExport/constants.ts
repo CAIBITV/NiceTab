@@ -21,6 +21,8 @@ export const formatTypeOptions: FormatTypeOptionItem[] = [
     funcName: 'oneTab',
     extname: 'txt',
     fileType: 'text/plain',
+    // .json 为 OneTab 新版存储导出（含组名）
+    accept: '.txt,.json',
   },
   {
     type: 3,

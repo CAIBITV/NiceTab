@@ -18,6 +18,7 @@ import type {
 } from '~/entrypoints/types';
 import {
   extContentFormatCheck,
+  normalizeImportContent,
   extContentImporter,
   extContentExporter,
   sendRuntimeMessage,
@@ -56,17 +57,19 @@ export default function ImportExport() {
     const option =
       formatTypeOptions.find(option => option.type === formatType) ||
       formatTypeOptions[0];
-    return option.extname;
+    return option.accept || `.${option.extname}`;
   }, [formatType]);
   // 导入操作
   const handleImport = async (value?: string) => {
     const importContent = value || form.getFieldValue('importContent');
     setImportLoading(true);
     setTimeout(async () => {
-      // 防止导入的内容与所选的格式不匹配，先自动识别格式
-      const funcName = extContentFormatCheck(importContent) || 'niceTab';
       try {
-        const tagList = extContentImporter?.[funcName]?.(importContent);
+        // OneTab 新版存储导出需先解压
+        const normalizedContent = await normalizeImportContent(importContent);
+        // 防止导入的内容与所选的格式不匹配，先自动识别格式
+        const funcName = extContentFormatCheck(normalizedContent) || 'niceTab';
+        const tagList = extContentImporter?.[funcName]?.(normalizedContent);
         await tabListUtils.importTags(tagList, importMode);
 
         messageApi.success(
@@ -331,7 +334,7 @@ export default function ImportExport() {
                 {$fmt('importExport.importFromText')}
               </Button>
               <Upload
-                accept={`.${importFileExtname}`}
+                accept={importFileExtname}
                 showUploadList={false}
                 beforeUpload={handleSelectFile}
               >

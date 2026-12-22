@@ -36,6 +36,159 @@ export const parseTagListContent = (content: string): TagItem[] => {
   return Array.isArray(parsed) ? (parsed as TagItem[]) : [];
 };
 
+// ========== OneTab 新版存储数据（storage 中的 localBackup 压缩备份） ==========
+// OneTab 新版把数据存在 IndexedDB，并在 chrome.storage.local 中保留 base64 + gzip 的备份：
+// localBackup-{generation}-{chunkIndex}，解压后为 { v, items: OneTabBackupItem[] } 的扁平树结构
+export interface OneTabBackupItem {
+  id: string;
+  type: 'tab' | 'group' | string;
+  title?: string;
+  url?: string;
+  label?: string | null;
+  groupType?: string; // window | tabGroup | folder | quickList
+  childIds?: string[];
+  parentIds?: string[];
+  createDate?: number;
+}
+export interface OneTabBackupData {
+  items: OneTabBackupItem[];
+}
+
+const ONETAB_BACKUP_KEY_REG = /^localBackup-(\d+)-(\d+)$/;
+
+// 是否为解压后的 OneTab 备份数据
+export const isOneTabBackupData = (value: unknown): value is OneTabBackupData => {
+  const items = (value as Partial<OneTabBackupData>)?.items;
+  return (
+    Array.isArray(items) &&
+    items.some(item => item?.type === 'group' && Array.isArray(item?.childIds))
+  );
+};
+
+// 获取 OneTab 存储导出中的 storage 对象（兼容 { storage: {...} } 包装和直接的 storage 对象）
+const getOneTabStorage = (value: unknown): Record<string, unknown> | null => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const wrapped = (value as { storage?: unknown }).storage;
+  const storage = (wrapped && typeof wrapped === 'object' ? wrapped : value) as Record<
+    string,
+    unknown
+  >;
+  return Object.keys(storage).some(key => ONETAB_BACKUP_KEY_REG.test(key))
+    ? storage
+    : null;
+};
+
+const base64ToBuffer = (base64: string): ArrayBuffer => {
+  const binary = atob(base64.replace(/\s/g, ''));
+  const buffer = new ArrayBuffer(binary.length);
+  const bytes = new Uint8Array(buffer);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return buffer;
+};
+
+const gunzipToText = async (buffer: ArrayBuffer) => {
+  const stream = new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).text();
+};
+
+/**
+ * 导入前的内容预处理：若为 OneTab 存储导出（含 localBackup 压缩备份），
+ * 解压为备份 JSON 字符串；其他内容原样返回
+ */
+export const normalizeImportContent = async (content: string): Promise<string> => {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(content.trim());
+  } catch {
+    return content;
+  }
+  const storage = getOneTabStorage(parsed);
+  if (!storage) return content;
+
+  const matches = Object.keys(storage)
+    .map(key => key.match(ONETAB_BACKUP_KEY_REG))
+    .filter((match): match is RegExpMatchArray => !!match);
+  const meta = storage.localBackupMeta as
+    | { generation?: number; chunkCount?: number }
+    | undefined;
+  const generation = meta?.generation ?? Math.max(...matches.map(match => +match[1]));
+  const chunks = matches
+    .filter(match => +match[1] === generation)
+    .sort((a, b) => +a[2] - +b[2])
+    .map(match => String(storage[match[0]] ?? ''));
+  if (!chunks.length || (meta?.chunkCount && chunks.length !== meta.chunkCount)) {
+    throw new Error('OneTab backup is incomplete');
+  }
+  return gunzipToText(base64ToBuffer(chunks.join('')));
+};
+
+// 将 OneTab 备份数据转换为分类列表：每个根节点（folder / quickList）对应一个分类，
+// 含标签页的组按原顺序转换为标签组；有名称的组保留名称，未命名的组以创建时间命名
+const oneTabBackupToTagList = (data: OneTabBackupData): TagItem[] => {
+  const items = data.items.filter(item => item?.id);
+  const itemMap = new Map(items.map(item => [item.id, item]));
+  const visited = new Set<string>();
+
+  const getGroupName = (group: OneTabBackupItem) => {
+    const label = group.label?.trim();
+    if (label) return label;
+    if (group.createDate)
+      return `OneTab ${dayjs(group.createDate).format('YYYY-MM-DD HH:mm')}`;
+    return `oneTab-${getRandomId()}`;
+  };
+
+  const collectGroups = (group: OneTabBackupItem, groupList: GroupItem[]) => {
+    if (visited.has(group.id)) return;
+    visited.add(group.id);
+    const children = (group.childIds || [])
+      .map(id => itemMap.get(id))
+      .filter((item): item is OneTabBackupItem => !!item);
+    const tabList: TabItem[] = children
+      .filter(item => item.type === 'tab' && item.url)
+      .map(item => ({
+        tabId: getRandomId(),
+        url: item.url!,
+        title: item.title || item.url!,
+      }));
+    if (tabList.length) {
+      groupList.push({
+        ...tabListUtils.getInitialTabGroup(),
+        groupId: getRandomId(),
+        groupName: getGroupName(group),
+        createTime: group.createDate ? newCreateTime(group.createDate) : newCreateTime(),
+        tabList,
+      });
+    }
+    children
+      .filter(item => item.type === 'group')
+      .forEach(child => collectGroups(child, groupList));
+  };
+
+  const groups = items.filter(item => item.type === 'group');
+  const roots = groups.filter(item => !item.parentIds?.length);
+  const tagList: TagItem[] = [];
+  const pushTag = (groupList: GroupItem[]) => {
+    if (!groupList.length) return;
+    const newTag = tabListUtils.getInitialTag();
+    newTag.tagId = getRandomId();
+    newTag.tagName = tagList.length ? `OneTab-${tagList.length + 1}` : 'OneTab';
+    newTag.groupList = groupList;
+    tagList.push(newTag);
+  };
+
+  roots.forEach(root => {
+    const groupList: GroupItem[] = [];
+    collectGroups(root, groupList);
+    pushTag(groupList);
+  });
+  // 父节点缺失的组（数据不完整时）统一放到最后一个分类
+  const orphanGroups: GroupItem[] = [];
+  groups.forEach(group => collectGroups(group, orphanGroups));
+  pushTag(orphanGroups);
+
+  return tagList;
+};
+
 // 识别内容格式
 export const extContentFormatCheck = (content: string): ExtContentParserFuncName => {
   try {
@@ -43,6 +196,10 @@ export const extContentFormatCheck = (content: string): ExtContentParserFuncName
     // 兼容 v2 版本的同步数据结构
     if (isNiceTabDataV2(contentValue)) {
       return 'niceTab';
+    }
+    // OneTab 新版存储导出（压缩备份或已解压的备份数据）
+    if (isOneTabBackupData(contentValue) || getOneTabStorage(contentValue)) {
+      return 'oneTab';
     }
     if (Array.isArray(contentValue)) {
       const firstItem = contentValue[0];
@@ -68,6 +225,14 @@ export const extContentFormatCheck = (content: string): ExtContentParserFuncName
 // 解析 NiceTab、OneTab等 插件的导入内容
 export const extContentImporter: ExtContentImporterProps = {
   oneTab(content: string): TagItem[] {
+    // OneTab 新版备份数据（需先经 normalizeImportContent 解压）
+    try {
+      const parsed = JSON.parse(content.trim());
+      if (isOneTabBackupData(parsed)) return oneTabBackupToTagList(parsed);
+    } catch {
+      // 非 JSON，按 OneTab 文本格式解析
+    }
+
     const groupList = [] as GroupItem[];
     let tabList: TabItem[] = [];
     for (let line of content.split('\n')) {

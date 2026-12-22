@@ -28,6 +28,7 @@ import {
   extContentImporter,
   html2niceTab,
   isNiceTabDataV2,
+  normalizeImportContent,
   niceTab2html,
 } from '../importExport';
 import mockTabListJson from '~/mock/mock_tabList.json';
@@ -288,5 +289,120 @@ describe('html2niceTab', () => {
     const tag = result.find(t => t.tagName === 'Test');
     expect(tag).toBeDefined();
     expect(tag!.groupList[0].tabList[0].title).toBe('A & B < C');
+  });
+});
+
+describe('OneTab backup import', () => {
+  const backup = {
+    v: 1,
+    items: [
+      { id: 'quick', type: 'group', groupType: 'quickList', childIds: [] },
+      {
+        id: 'main',
+        type: 'group',
+        groupType: 'folder',
+        childIds: ['g-named', 'g-window'],
+      },
+      {
+        id: 'g-named',
+        type: 'group',
+        groupType: 'tabGroup',
+        label: ' 学习 ',
+        color: 'blue',
+        createDate: new Date(2026, 1, 20, 11, 50).getTime(),
+        parentIds: ['main'],
+        childIds: ['t2', 't1'],
+      },
+      {
+        id: 'g-window',
+        type: 'group',
+        groupType: 'window',
+        label: null,
+        createDate: new Date(2026, 2, 1, 9, 5).getTime(),
+        parentIds: ['main'],
+        childIds: ['t3'],
+      },
+      {
+        id: 't1',
+        type: 'tab',
+        url: 'https://a.test',
+        title: 'A',
+        parentIds: ['g-named'],
+      },
+      { id: 't2', type: 'tab', url: 'https://b.test', title: '', parentIds: ['g-named'] },
+      {
+        id: 't3',
+        type: 'tab',
+        url: 'https://c.test',
+        title: 'C',
+        parentIds: ['g-window'],
+      },
+      { id: 'trash', type: 'group', groupType: 'folder', childIds: [] },
+    ],
+  };
+
+  const gzipBase64 = async (text: string) => {
+    const stream = new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'));
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    let binary = '';
+    bytes.forEach(byte => (binary += String.fromCharCode(byte)));
+    return btoa(binary);
+  };
+
+  it('keeps group names, order and create time from decoded backup', () => {
+    const content = JSON.stringify(backup);
+    expect(extContentFormatCheck(content)).toBe('oneTab');
+    const tagList = extContentImporter.oneTab(content);
+    expect(tagList).toHaveLength(1);
+    expect(tagList[0].tagName).toBe('OneTab');
+    const [named, windowGroup] = tagList[0].groupList;
+    expect(named.groupName).toBe('学习');
+    expect(named.createTime).toBe('2026-02-20 11:50:00');
+    expect(named.tabList.map(tab => [tab.url, tab.title])).toEqual([
+      ['https://b.test', 'https://b.test'],
+      ['https://a.test', 'A'],
+    ]);
+    expect(windowGroup.groupName).toBe('OneTab 2026-03-01 09:05');
+    expect(windowGroup.tabList.map(tab => tab.url)).toEqual(['https://c.test']);
+  });
+
+  it('decompresses the storage export before import', async () => {
+    const encoded = await gzipBase64(JSON.stringify(backup));
+    const half = Math.ceil(encoded.length / 2);
+    const storageExport = JSON.stringify({
+      storage: {
+        'localBackup-3-1': encoded.slice(half),
+        'localBackup-3-0': encoded.slice(0, half),
+        'localBackup-2-0': 'stale-generation',
+        localBackupMeta: { generation: 3, chunkCount: 2 },
+        settings: '{}',
+      },
+      localStorage: {},
+    });
+    expect(extContentFormatCheck(storageExport)).toBe('oneTab');
+    const normalized = await normalizeImportContent(storageExport);
+    expect(JSON.parse(normalized)).toEqual(backup);
+    const tagList = extContentImporter.oneTab(normalized);
+    expect(tagList[0].groupList.map(group => group.groupName)).toEqual([
+      '学习',
+      'OneTab 2026-03-01 09:05',
+    ]);
+  });
+
+  it('rejects incomplete chunked backups', async () => {
+    const storageExport = JSON.stringify({
+      storage: {
+        'localBackup-1-0': 'AAAA',
+        localBackupMeta: { generation: 1, chunkCount: 2 },
+      },
+    });
+    await expect(normalizeImportContent(storageExport)).rejects.toThrow();
+  });
+
+  it('leaves other content unchanged', async () => {
+    const text = 'https://example.com | Example\n';
+    await expect(normalizeImportContent(text)).resolves.toBe(text);
+    const niceTab = JSON.stringify([{ tagName: 'x', groupList: [] }]);
+    await expect(normalizeImportContent(niceTab)).resolves.toBe(niceTab);
   });
 });
