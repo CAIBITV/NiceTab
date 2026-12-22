@@ -10,6 +10,7 @@ import {
   isSameUrl,
   isContentMatched,
   isUrl,
+  getDisplayHost,
 } from '../url';
 
 describe('handleUrlWidthParams', () => {
@@ -269,5 +270,32 @@ describe('isUrl', () => {
 
   it('returns true for URL with path', () => {
     expect(isUrl('https://example.com/path/to/page')).toBe(true);
+  });
+});
+
+describe('getDisplayHost', () => {
+  it('http(s) 链接返回域名', () => {
+    expect(getDisplayHost('https://github.com/web-dahuyou/NiceTab')).toBe('github.com');
+    expect(getDisplayHost('http://localhost:3000/a')).toBe('localhost');
+  });
+
+  it('休眠页面返回原链接的域名', () => {
+    const ext = 'chrome-extension://noogafoofpebimajpfpamcfhoaifemoa/suspended.html';
+    expect(
+      getDisplayHost(`${ext}#ttl=文章&pos=0&uri=https://blog.zxaihub.com/posts?a=1&b=2`),
+    ).toBe('blog.zxaihub.com');
+    expect(
+      getDisplayHost(`${ext}?url=${encodeURIComponent('https://linux.do/t/topic/1')}`),
+    ).toBe('linux.do');
+  });
+
+  it('非网页链接或非法链接返回空字符串', () => {
+    expect(getDisplayHost('chrome-extension://abcdefg/options.html#/home')).toBe('');
+    expect(getDisplayHost('chrome://extensions/shortcuts')).toBe('');
+    expect(getDisplayHost('chrome-extension://abc/s.html#uri=javascript:alert(1)')).toBe(
+      '',
+    );
+    expect(getDisplayHost('not a url')).toBe('');
+    expect(getDisplayHost(undefined)).toBe('');
   });
 });

@@ -238,6 +238,36 @@ export function isUrl(str: string): boolean {
   }
 }
 
+// 获取用于展示的域名：
+// 1. http(s) 链接直接取域名
+// 2. 休眠类扩展的页面（如 chrome-extension://xxx/suspended.html#ttl=...&uri=原链接）取原链接的域名
+// 3. 其他协议（扩展页、chrome:// 等）返回空字符串
+const ORIGINAL_URL_PARAM_REG = /[?#&](?:uri|url)=(.+)$/i;
+export function getDisplayHost(url?: string): string {
+  if (!url) return '';
+  try {
+    const urlObj = new URL(url);
+    if (urlObj.protocol === 'http:' || urlObj.protocol === 'https:') {
+      return urlObj.hostname;
+    }
+    const matched = url.match(ORIGINAL_URL_PARAM_REG);
+    if (!matched) return '';
+    let originalUrl = matched[1];
+    try {
+      originalUrl = decodeURIComponent(originalUrl);
+    } catch {
+      // 原链接未编码或编码不完整时，按原样解析
+    }
+    const originalUrlObj = new URL(originalUrl);
+    if (originalUrlObj.protocol === 'http:' || originalUrlObj.protocol === 'https:') {
+      return originalUrlObj.hostname;
+    }
+  } catch {
+    // 非法链接不展示域名
+  }
+  return '';
+}
+
 export default {
   handleUrlWidthParams,
   getUrlParams,

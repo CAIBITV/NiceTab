@@ -25,7 +25,12 @@ import {
 } from '~/entrypoints/common/components/OpenModeMenu';
 import { TagItem, GroupItem, TabItem } from '~/entrypoints/types';
 import type { ModifierKeys } from '~/entrypoints/common/utils/click';
-import { classNames, escapeHtml, getOSInfo } from '~/entrypoints/common/utils';
+import {
+  classNames,
+  escapeHtml,
+  getDisplayHost,
+  getOSInfo,
+} from '~/entrypoints/common/utils';
 import { settingsUtils } from '~/entrypoints/common/storage';
 import { StyledActionIconBtn } from '~/entrypoints/common/style/Common.styled';
 import { ENUM_COLORS, ENUM_SETTINGS_PROPS } from '~/entrypoints/common/constants';
@@ -46,7 +51,7 @@ export const TAB_ITEM_HEIGHT = 32;
 
 // 拆分展示用的标题和副文本（不修改原数据）：
 // 1. 标题以「 · http(s)://...」结尾时（如从 OneTab 导入的数据），把链接部分作为副文本弱化展示
-// 2. 否则副文本展示域名
+// 2. 否则副文本展示域名（休眠页面展示原链接的域名，非网页链接不展示）
 const TITLE_URL_SUFFIX_REG = /^(.*\S)\s+·\s+(https?:\/\/\S+)$/;
 export function getTabDisplayText(title?: string, url?: string) {
   const text = title || '';
@@ -54,13 +59,7 @@ export function getTabDisplayText(title?: string, url?: string) {
   if (matched) {
     return { main: matched[1], sub: matched[2] };
   }
-  let host = '';
-  try {
-    host = url ? new URL(url).hostname : '';
-  } catch {
-    host = '';
-  }
-  return { main: text || url || '', sub: host };
+  return { main: text || url || '', sub: getDisplayHost(url) };
 }
 
 type TabItemProps = TabItem & {
