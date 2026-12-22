@@ -1,7 +1,11 @@
 import type { TreeProps } from 'antd';
 
 import { TagIcon, TabGroupIcon } from '~/entrypoints/common/components/TagIcons';
-import { getLocaleMessages, newCreateTime } from '~/entrypoints/common/utils';
+import {
+  getLocaleMessages,
+  getTagDisplayName,
+  newCreateTime,
+} from '~/entrypoints/common/utils';
 import type { TagItem } from '~/entrypoints/types';
 
 import type {
@@ -114,7 +118,7 @@ export const getCascaderData = async (
       <div className="cascader-label-custom cascader-label-tag">
         <TagIcon isLocked={tag.isLocked} />
         <span className="label-name">
-          {tag.static ? localeMessage?.['home.stagingArea'] : tag.tagName}
+          {getTagDisplayName(tag, localeMessage?.['home.stagingArea'])}
         </span>
       </div>
     ),
@@ -157,7 +161,7 @@ export const getTotalCascaderData = async (
       <div className="cascader-label-custom cascader-label-tag">
         <TagIcon isLocked={tag.isLocked} />
         <span className="label-name">
-          {tag.static ? localeMessage?.['home.stagingArea'] : tag.tagName}
+          {getTagDisplayName(tag, localeMessage?.['home.stagingArea'])}
         </span>
       </div>
     ),

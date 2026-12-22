@@ -10,19 +10,19 @@ import {
 } from '~/entrypoints/common/components/OpenModeMenu';
 import { GroupItem, TabItem } from '~/entrypoints/types';
 import { StyledActionIconBtn } from '~/entrypoints/common/style/Common.styled';
-import { ENUM_COLORS, UNNAMED_GROUP } from '~/entrypoints/common/constants';
+import { UNNAMED_GROUP } from '~/entrypoints/common/constants';
 import { useIntlUtls } from '~/entrypoints/common/hooks/global';
 
 import EditInput from '../components/EditInput';
 
-import TabListItem from './TabListItem';
+import TabListItem, { TAB_ITEM_HEIGHT } from './TabListItem';
 import {
   StyledGroupWrapper,
   StyledGroupHeaderRecycle,
   StyledTabActions,
   StyledTabListWrapper,
 } from './TabGroup.styled';
-import { escapeHtml } from '~/entrypoints/common/utils';
+import { classNames, escapeHtml } from '~/entrypoints/common/utils';
 
 type TabGroupProps = GroupItem & {
   canDrag?: boolean;
@@ -68,7 +68,7 @@ function TabGroup({
   );
 
   const tabListHeight = useMemo(() => {
-    return tabList.length * 28 || 20;
+    return tabList.length * TAB_ITEM_HEIGHT || 20;
   }, [tabList]);
 
   const removeDesc = useMemo(() => {
@@ -154,9 +154,9 @@ function TabGroup({
   return (
     <>
       <StyledGroupWrapper
-        className="tab-group-wrapper"
+        className={classNames('tab-group-wrapper', selected && 'selected')}
         data-gid={groupId}
-        $bgColor={selected ? token.colorPrimaryBg : token.colorBgContainer}
+        $bgColor={token.colorBgContainer}
         ref={groupRef}
         style={{ paddingTop: '4px' }}
       >
@@ -167,13 +167,11 @@ function TabGroup({
               <div className="group-status-wrapper">
                 {isLocked && (
                   <LockOutlined
-                    style={{ fontSize: '22px', color: token.colorPrimaryHover }}
+                    style={{ fontSize: '15px', color: token.colorTextTertiary }}
                   />
                 )}
                 {isStarred && (
-                  <StarOutlined
-                    style={{ fontSize: '22px', color: token.colorPrimaryHover }}
-                  />
+                  <StarOutlined style={{ fontSize: '15px', color: token.colorWarning }} />
                 )}
               </div>
             )}
@@ -187,7 +185,7 @@ function TabGroup({
               ></EditInput>
             </div>
             <div className="group-info">
-              <span className="tab-count" style={{ color: ENUM_COLORS.volcano }}>
+              <span className="tab-count">
                 {$fmt({
                   id: 'home.tab.count',
                   values: { count: tabList?.length || 0 },
@@ -225,7 +223,11 @@ function TabGroup({
               ></Checkbox>
               <span
                 className="selected-count-text"
-                style={{ color: ENUM_COLORS.volcano }}
+                style={{
+                  color: selectedTabIds.length
+                    ? token.colorPrimary
+                    : token.colorTextTertiary,
+                }}
               >
                 {`${selectedTabIds.length} / ${tabList?.length}`}
               </span>

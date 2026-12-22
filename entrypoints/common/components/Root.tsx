@@ -33,6 +33,10 @@ import {
 import { updateAdminPageUrlDebounced } from '~/entrypoints/common/tabs';
 import { onFaviconFailuresChanged } from '~/entrypoints/common/utils/favicon';
 
+// 现代化字体栈：优先使用系统 UI 字体，中文优先苹方/微软雅黑
+const MODERN_FONT_FAMILY =
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'";
+
 // 暗色主题算法：衍生token（hover/active/背景等）仍走antd dark算法，
 // 但主色钉住为精选值（antd dark算法会把主色加深约14%，在暗色背景下会发暗发闷）
 const darkPinnedAlgorithm = (seed: Parameters<typeof theme.darkAlgorithm>[0]) => {
@@ -177,6 +181,10 @@ export default function Root({
             motion: false,
             colorPrimary: primaryColor,
             colorBgContainer: themeTypeConfig.bgColor || '#fff',
+            borderRadius: 8,
+            borderRadiusLG: 12,
+            borderRadiusSM: 6,
+            fontFamily: MODERN_FONT_FAMILY,
             ...(themeMode === 'dark' ? THEME_DARK_TOKEN_OVERRIDES : {}),
           },
           components: {
@@ -184,6 +192,19 @@ export default function Root({
               motion: false,
               algorithm: true,
               colorBgContainer: themeTypeConfig.bgColor || '#fff',
+              titleHeight: 30,
+            },
+            Button: {
+              defaultShadow: 'none',
+              primaryShadow: 'none',
+              dangerShadow: 'none',
+            },
+            Menu: {
+              itemBg: 'transparent',
+              horizontalItemBorderRadius: 8,
+              horizontalLineHeight: '36px',
+              activeBarHeight: 0,
+              itemPaddingInline: 14,
             },
           },
         }}

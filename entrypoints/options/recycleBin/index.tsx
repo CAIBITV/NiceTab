@@ -113,7 +113,7 @@ export default function RecycleBin() {
     const group = totalGroupList[index] || {};
 
     return (
-      <>
+      <div className="recycle-group-item-box">
         <TagNodeMarkup
           tag={tag}
           onRemove={getRecycleBinData}
@@ -131,7 +131,7 @@ export default function RecycleBin() {
           onTabChange={(tabItem: TabItem) => handleTabItemChange(tag, group, tabItem)}
           onTabRemove={handleTabItemRemove}
         />
-      </>
+      </div>
     );
   });
 

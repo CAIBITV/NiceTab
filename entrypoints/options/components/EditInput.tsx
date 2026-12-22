@@ -23,6 +23,12 @@ const StyledWrapper = styled.div<{
     font-size: ${props => props.$fontSize || 14}px;
     ${StyledEllipsis}
   }
+  .edit-input-btn {
+    flex-shrink: 0;
+    transition:
+      opacity 0.15s,
+      color 0.2s;
+  }
   input {
     width: 100%;
   }
@@ -122,6 +128,7 @@ export default function EditInput({
           </span>
           {visible && (
             <StyledActionIconBtn
+              className="edit-input-btn"
               $size={iconSize}
               $hoverColor={token.colorPrimaryHover}
               title={$fmt('common.edit')}

@@ -11,6 +11,8 @@ import {
   getUniqueList,
   getMergedList,
   withTimeout,
+  getTagDisplayName,
+  STAGING_AREA_DEFAULT_NAME,
 } from '../common';
 
 describe('classNames', () => {
@@ -237,5 +239,31 @@ describe('withTimeout', () => {
     const promise = Promise.resolve('fast');
     const result = await withTimeout(promise);
     expect(result).toBe('fast');
+  });
+});
+
+describe('getTagDisplayName', () => {
+  it('普通分类返回原名称', () => {
+    expect(getTagDisplayName({ tagName: '工作' }, '中转站')).toBe('工作');
+    expect(getTagDisplayName({ static: false, tagName: '' }, '中转站')).toBe('');
+  });
+
+  it('中转站未重命名时展示多语言文案', () => {
+    expect(
+      getTagDisplayName({ static: true, tagName: STAGING_AREA_DEFAULT_NAME }, '中转站'),
+    ).toBe('中转站');
+    expect(getTagDisplayName({ static: true, tagName: '  ' }, '中转站')).toBe('中转站');
+    expect(getTagDisplayName({ static: true }, '中转站')).toBe('中转站');
+  });
+
+  it('中转站重命名后展示自定义名称', () => {
+    expect(getTagDisplayName({ static: true, tagName: '收件箱' }, '中转站')).toBe(
+      '收件箱',
+    );
+  });
+
+  it('缺少多语言文案时回退到默认名称', () => {
+    expect(getTagDisplayName({ static: true })).toBe(STAGING_AREA_DEFAULT_NAME);
+    expect(getTagDisplayName(undefined)).toBe('');
   });
 });

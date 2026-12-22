@@ -6,6 +6,7 @@ import type { TagItem } from '~/entrypoints/types';
 import { useIntlUtls } from '~/entrypoints/common/hooks/global';
 import { recycleUtils } from '~/entrypoints/common/storage';
 import { ENUM_COLORS } from '~/entrypoints/common/constants';
+import { getTagDisplayName } from '~/entrypoints/common/utils';
 
 import { StyledTagNode } from './index.styled';
 
@@ -77,9 +78,7 @@ export default function TagNode({
   return (
     <StyledTagNode>
       <TagIcon isLocked={tag.isLocked} style={{ fontSize: '16px' }} />
-      <div className="tag-name">
-        {tag.static ? $fmt('home.stagingArea') : tag.tagName}
-      </div>
+      <div className="tag-name">{getTagDisplayName(tag, $fmt('home.stagingArea'))}</div>
       <Flex align="center">
         <span className="count" style={{ color: ENUM_COLORS.volcano }}>
           {$fmt({

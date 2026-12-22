@@ -1,6 +1,6 @@
 import { useContext, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
-import { Checkbox, Dropdown, Flex, Typography, Modal, Radio } from 'antd';
+import { theme, Checkbox, Dropdown, Flex, Typography, Modal, Radio } from 'antd';
 import {
   CloseOutlined,
   ExportOutlined,
@@ -26,6 +26,7 @@ import {
   useOpenSavedTabs,
 } from '~/entrypoints/common/components/OpenModeMenu';
 import { reloadOtherAdminPage } from '~/entrypoints/common/tabs';
+import { getTagDisplayName } from '~/entrypoints/common/utils';
 import { ContentGlobalContext } from '~/entrypoints/content/context';
 
 import { HomeContext } from '../hooks/treeData';
@@ -88,6 +89,7 @@ export default function TreeBatchActions({
 }) {
   const openSaved = useOpenSavedTabs();
   const { $fmt } = useIntlUtls();
+  const { token } = theme.useToken();
   const { $message } = useContext(GlobalContext);
   const { rootWrapper } = useContext(ContentGlobalContext);
   const { treeDataHook } = useContext(HomeContext);
@@ -125,7 +127,7 @@ export default function TreeBatchActions({
   const nameCounts = new Map<string, number>();
   const mergeRows = mergeOpen
     ? mergeGroups.map(({ tag, group }) => {
-        const tagName = tag.static ? $fmt('home.stagingArea') : tag.tagName;
+        const tagName = getTagDisplayName(tag, $fmt('home.stagingArea'));
         const nameKey = JSON.stringify([tagName, group.groupName]);
         nameCounts.set(nameKey, (nameCounts.get(nameKey) ?? 0) + 1);
         return { tag, group, tagName, nameKey };
@@ -249,7 +251,11 @@ export default function TreeBatchActions({
           <Typography.Text type="secondary" style={{ fontSize: 12 }}>
             {$fmt('home.tabGroup')}
           </Typography.Text>
-          <span style={{ color: ENUM_COLORS.volcano }}>
+          <span
+            style={{
+              color: groupIds.length ? token.colorPrimary : token.colorTextTertiary,
+            }}
+          >
             {`${groupIds.length} / ${total}`}
           </span>
         </div>

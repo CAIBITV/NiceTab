@@ -11,6 +11,7 @@ import {
   getRandomId,
   pick,
   sendRuntimeMessage,
+  getTagDisplayName,
 } from '~/entrypoints/common/utils';
 import { initFaviconApiData } from '~/entrypoints/common/utils/favicon';
 import { GlobalContext, useIntlUtls } from '~/entrypoints/common/hooks/global';
@@ -284,7 +285,10 @@ export default function App() {
                       icon={<TagIcon isLocked={group.tagLocked} />}
                       color={token.colorPrimary}
                     >
-                      {group.tagStatic ? $fmt('home.stagingArea') : group.tagName}
+                      {getTagDisplayName(
+                        { static: group.tagStatic, tagName: group.tagName },
+                        $fmt('home.stagingArea'),
+                      )}
                     </Tag>
                   ) : null}
                   {group.groupLocked && <LockOutlined />}

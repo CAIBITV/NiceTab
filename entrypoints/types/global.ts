@@ -60,6 +60,8 @@ export type ThemeTypes = 'light' | 'dark' | 'auto';
 export interface ThemeTypeConfig {
   type: ThemeTypes;
   bgColor: string;
+  /** 页面布局底色（用于卡片式分层，比容器背景略深） */
+  layoutBgColor?: string;
   algorithm: 'defaultAlgorithm' | 'darkAlgorithm';
 }
 

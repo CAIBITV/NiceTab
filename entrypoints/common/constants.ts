@@ -130,16 +130,19 @@ export const THEME_TYPE_CONFIG: Record<ThemeTypes, ThemeTypeConfig> = {
   light: {
     type: 'light',
     bgColor: '#fff',
+    layoutBgColor: '#f4f5f7',
     algorithm: 'defaultAlgorithm',
   },
   dark: {
     type: 'dark',
     bgColor: '#2f2f2f',
+    layoutBgColor: '#252525',
     algorithm: 'darkAlgorithm',
   },
   auto: {
     type: 'auto',
     bgColor: '#fff',
+    layoutBgColor: '#f4f5f7',
     algorithm: 'defaultAlgorithm',
   },
 };

@@ -46,7 +46,7 @@ import '~/assets/css/reset.css';
 import '~/assets/css/index.css';
 import { IconTheme } from '~/entrypoints/common/components/icon/CustomIcon';
 import ColorList from '~/entrypoints/common/components/ColorList.tsx';
-import { pick, sendRuntimeMessage } from '~/entrypoints/common/utils';
+import { classNames, pick, sendRuntimeMessage } from '~/entrypoints/common/utils';
 import {
   ENUM_ACTION_NAME,
   ENUM_SETTINGS_PROPS,
@@ -105,6 +105,11 @@ const StyledPageContainer = styled.div<{
   theme: StyledThemeProps;
   $widthType: PageWidthTypes;
 }>`
+  min-height: 100vh;
+  &.is-layered {
+    background: ${props => props.theme.layoutBgColor || props.theme.colorBgLayout};
+  }
+
   .header-navbar {
     position: fixed;
     top: 0;
@@ -115,23 +120,83 @@ const StyledPageContainer = styled.div<{
     display: flex;
     align-items: center;
     height: 60px;
-    // box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    box-shadow: ${props => props.theme.boxShadow || '0 2px 12px 3px rgba(0, 0, 0, 0.1)'};
+    padding-left: 24px;
+    border-bottom: 1px solid
+      ${props => props.theme.colorBorderSecondary || 'rgba(5, 5, 5, 0.06)'};
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     background: ${props => props.theme.colorBgContainer || '#fff'};
 
-    .logo {
-      width: 100px;
-      height: 100%;
-      background: url('/icon/logo.png') no-repeat center / 30px 30px;
+    .brand {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 20px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: ${props => props.theme.colorText};
+      .logo {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: url('/icon/logo.png') no-repeat center / 28px 28px;
+      }
     }
     .navbar-menu {
       flex: 1;
-      margin-left: 16px;
+      min-width: 0;
+      border-bottom: none;
+      line-height: 36px;
+      .nicetab-menu-item,
+      .nicetab-menu-submenu {
+        margin: 0 2px;
+        border-radius: 8px;
+        color: ${props => props.theme.colorTextSecondary};
+        &::after {
+          display: none;
+        }
+        &:hover {
+          color: ${props => props.theme.colorText};
+          background: ${props => props.theme.colorFillTertiary};
+        }
+      }
+      .nicetab-menu-item-selected,
+      .nicetab-menu-item-selected:hover {
+        font-weight: 600;
+        color: ${props => props.theme.colorPrimary};
+        background: ${props => props.theme.colorPrimaryBg};
+      }
     }
     .menu-right {
       display: flex;
       align-items: center;
-      padding: 0 24px;
+      padding: 0 20px 0 12px;
+      .header-version {
+        padding: 0 10px;
+        line-height: 22px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: ${props => props.theme.colorTextTertiary};
+        background: ${props => props.theme.colorFillQuaternary};
+      }
+      .header-theme,
+      .header-theme-type,
+      .header-language,
+      .header-actions,
+      .header-github {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        transition:
+          background-color 0.2s,
+          color 0.2s;
+        &:hover {
+          transform: none;
+          color: ${props => props.theme.colorText};
+          background: ${props => props.theme.colorFillTertiary};
+        }
+      }
     }
   }
   .main-content {
@@ -162,6 +227,7 @@ const StyledPageContainer = styled.div<{
     .menu-right {
       padding: 0 10px;
     }
+    .brand-name,
     .header-version,
     .header-theme,
     .header-theme-type,
@@ -415,10 +481,19 @@ function AppLayout() {
         pageContext="optionsPage"
       ></GlobalSearchPanel>
 
-      <StyledPageContainer $widthType={pageWidthType} className="page-container">
+      <StyledPageContainer
+        $widthType={pageWidthType}
+        className={classNames(
+          'page-container',
+          selectedKeys[0] === 'home' && 'is-layered',
+        )}
+      >
         <GlobalStyle />
         <div className="header-navbar select-none">
-          {/* <div className="logo"></div> */}
+          <div className="brand">
+            <div className="logo"></div>
+            <span className="brand-name">NiceTab</span>
+          </div>
           <Menu
             className="navbar-menu"
             theme="light"

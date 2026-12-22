@@ -295,7 +295,11 @@ export default function RightPanel(rightPanelProps: RightPanelLayoutProps) {
                 />
                 <span
                   className="selected-count-text"
-                  style={{ color: ENUM_COLORS.volcano }}
+                  style={{
+                    color: selectedTabIds.length
+                      ? token.colorPrimary
+                      : token.colorTextTertiary,
+                  }}
                 >
                   {`${selectedTabIds.length} / ${tabs.length}`}
                 </span>

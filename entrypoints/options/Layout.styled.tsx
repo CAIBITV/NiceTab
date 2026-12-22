@@ -10,6 +10,33 @@ const handleHoverStyles = (position: 'left' | 'right', theme: StyledThemeProps) 
   background-color: ${theme.colorPrimary || '#1677ff'};
 `;
 
+// 侧栏旁的竖排工具条：胶囊卡片 + 无边框图标按钮
+const sideActionBoxStyles = css<{ theme: StyledThemeProps }>`
+  padding: 4px;
+  gap: 2px;
+  border-radius: 12px;
+  border: 1px solid ${props => props.theme.colorBorderSecondary || 'rgba(5, 5, 5, 0.06)'};
+  background: ${props => props.theme.colorBgContainer || '#fff'};
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  .nicetab-btn {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: ${props => props.theme.colorTextSecondary};
+    &:not(:disabled):hover {
+      color: ${props => props.theme.colorPrimary};
+      background: ${props => props.theme.colorFillTertiary};
+    }
+  }
+`;
+
+// 侧栏卡片样式
+const sidePanelCardStyles = css<{ theme: StyledThemeProps }>`
+  border-radius: 14px;
+  border: 1px solid ${props => props.theme.colorBorderSecondary || 'rgba(5, 5, 5, 0.06)'};
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+`;
+
 export const StyledHandle = styled.div<{
   theme: StyledThemeProps;
   $position: 'left' | 'right';
@@ -21,7 +48,7 @@ export const StyledHandle = styled.div<{
   top: 0;
   bottom: 0;
   width: 1px;
-  background-color: ${props => props.theme.colorBorder || 'rgba(5, 5, 5, 0.06)'};
+  background-color: transparent;
   z-index: 10;
   transition:
     width 0.2s,
@@ -64,6 +91,7 @@ export const StyledBaseSidebarWrapper = styled.div<{
     transform: translateX(0);
     background: var(--bg-color);
     z-index: 10;
+    ${sidePanelCardStyles}
 
     &.collapsed {
       .sidebar-inner-content {
@@ -83,13 +111,13 @@ export const StyledBaseSidebarWrapper = styled.div<{
       position: absolute;
       box-sizing: border-box;
       top: 0;
-      right: -36px;
+      right: -50px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
       align-items: center;
       justify-content: center;
       visibility: visible;
+      ${sideActionBoxStyles}
       .computing-icon {
         margin-top: 10px;
       }
@@ -101,6 +129,7 @@ export const StyledBaseSidebarWrapper = styled.div<{
     height: 100%;
     display: flex;
     flex-direction: column;
+    padding: 16px 8px 12px 16px;
   }
 `;
 
@@ -142,6 +171,7 @@ export const StyledBaseRightPanelWrapper = styled.div<{
     transform: translateX(0);
     background: var(--bg-color);
     z-index: 10;
+    ${sidePanelCardStyles}
 
     &.collapsed {
       .right-panel-inner-content {
@@ -161,20 +191,20 @@ export const StyledBaseRightPanelWrapper = styled.div<{
       position: absolute;
       box-sizing: border-box;
       top: 0;
-      left: -36px;
+      left: -50px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
       align-items: center;
       justify-content: center;
       visibility: visible;
+      ${sideActionBoxStyles}
     }
   }
 
   .right-panel-inner-content {
     width: 100%;
     height: 100%;
-    padding-left: 16px;
+    padding: 16px 12px 12px 16px;
   }
 `;
 

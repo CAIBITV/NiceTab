@@ -15,6 +15,10 @@ export const StyledRecycleBinWrapper = styled.div`
     gap: 12px;
     padding: 16px 0;
   }
+  /* 标签组卡片间距（放在外层容器上，便于虚拟列表正确测量高度） */
+  .recycle-group-item-box {
+    padding-bottom: 16px;
+  }
 `;
 
 export const StyledTagNode = styled.div<{ theme: StyledThemeProps }>`

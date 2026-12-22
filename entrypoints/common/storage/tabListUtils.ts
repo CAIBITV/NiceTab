@@ -33,6 +33,7 @@ import {
   newCreateTime,
   getUniqueList,
   getMergedList,
+  STAGING_AREA_DEFAULT_NAME,
 } from '../utils';
 import { openNewTab } from '../tabs';
 
@@ -319,7 +320,7 @@ export default class TabListUtils {
     return {
       static: true,
       tagId: '0',
-      tagName: 'Staging Area',
+      tagName: STAGING_AREA_DEFAULT_NAME,
       createTime: newCreateTime(),
       groupList: [],
     };

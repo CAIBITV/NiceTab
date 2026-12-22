@@ -486,6 +486,15 @@ function TreeBox({ onAddTab }: { onAddTab?: (node: TreeDataNodeTabGroup) => void
               titleRender={titleRender}
               onExpand={handleTreeExpand}
               onSelect={(keys, { node }) => {
+                // 目录树不展示展开箭头：再次点击已选中的分类时，切换展开/折叠
+                if (node.type === 'tag' && !keys.length) {
+                  setExpandedKeys(
+                    expandedKeys.includes(node.key)
+                      ? expandedKeys.filter(k => k !== node.key)
+                      : [...expandedKeys, node.key],
+                  );
+                  return;
+                }
                 const key = node.type === 'tabGroup' ? node.originData.groupId : node.key;
                 onSelect(keys.length ? [key] : [], { node: { ...node, key } });
               }}

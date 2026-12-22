@@ -24,7 +24,7 @@ import { DeleteOutlined, ExportOutlined, SendOutlined } from '@ant-design/icons'
 import { debounce, groupBy } from 'lodash-es';
 
 import { tabTarget, type OpenMode } from '~/entrypoints/common/openUtils';
-import { pick, sendRuntimeMessage } from '~/entrypoints/common/utils';
+import { getTagDisplayName, pick, sendRuntimeMessage } from '~/entrypoints/common/utils';
 import { ENUM_COLORS, ENUM_SETTINGS_PROPS } from '~/entrypoints/common/constants';
 import { useIntlUtls, eventEmitter } from '~/entrypoints/common/hooks/global';
 import { settingsUtils, tabListUtils } from '~/entrypoints/common/storage';
@@ -155,7 +155,7 @@ export function SearchListItem({
             <TagIcon isLocked={option.tagLocked} />
             {/* {option.tagName} */}
             <span className="text">
-              {option.static ? $fmt('home.stagingArea') : option.tagName}
+              {getTagDisplayName(option, $fmt('home.stagingArea'))}
             </span>
           </div>
           <div className="divider">{'>'}</div>

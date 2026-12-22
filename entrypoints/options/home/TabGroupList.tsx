@@ -76,27 +76,29 @@ const ListItem = memo(
     };
 
     return (
-      <TabGroup
-        key={tabGroup.key}
-        tagId={tabGroup.parentKey}
-        tagLocked={tabGroup.parentData?.isLocked}
-        selected={tabGroup.key === selectedTabGroupKey}
-        // refreshKey={
-        //   !virtual && tabGroup.key === selectedTabGroupKey ? refreshKey : undefined
-        // }
-        {...tabGroup?.originData}
-        // actionBtnStyle={settings.groupActionBtnStyle || 'icon'}
-        actionBtnStyle="icon"
-        onChange={data => handleTabGroupChange(tabGroup, data)}
-        onRemove={() => handleTabGroupRemove(tabGroup)}
-        onCreate={handleTabGroupCreate}
-        onRestore={mode => handleTabGroupRestore(tabGroup, mode)}
-        onStarredChange={isStarred => handleTabGroupStarredChange(tabGroup, isStarred)}
-        onDedup={() => handleTabGroupDedup(tabGroup)}
-        onCopy={handleTabGroupCopy}
-        onAddTab={() => onAddTab(tabGroup)}
-        onMoveTo={handleTabGroupMoveTo}
-      ></TabGroup>
+      <div className="tab-group-item-box">
+        <TabGroup
+          key={tabGroup.key}
+          tagId={tabGroup.parentKey}
+          tagLocked={tabGroup.parentData?.isLocked}
+          selected={tabGroup.key === selectedTabGroupKey}
+          // refreshKey={
+          //   !virtual && tabGroup.key === selectedTabGroupKey ? refreshKey : undefined
+          // }
+          {...tabGroup?.originData}
+          // actionBtnStyle={settings.groupActionBtnStyle || 'icon'}
+          actionBtnStyle="icon"
+          onChange={data => handleTabGroupChange(tabGroup, data)}
+          onRemove={() => handleTabGroupRemove(tabGroup)}
+          onCreate={handleTabGroupCreate}
+          onRestore={mode => handleTabGroupRestore(tabGroup, mode)}
+          onStarredChange={isStarred => handleTabGroupStarredChange(tabGroup, isStarred)}
+          onDedup={() => handleTabGroupDedup(tabGroup)}
+          onCopy={handleTabGroupCopy}
+          onAddTab={() => onAddTab(tabGroup)}
+          onMoveTo={handleTabGroupMoveTo}
+        ></TabGroup>
+      </div>
     );
   },
 );
@@ -177,10 +179,10 @@ export default function TabGroupList({
       <div className="count-info">
         <span className="count-item">{$fmt('home.tag.countInfo')}：</span>
         <span className="count-item">
-          {$fmt('home.tabGroup')} ({counts?.groupCount})
+          {$fmt('home.tabGroup')} <strong>{counts?.groupCount}</strong>
         </span>
         <span className="count-item">
-          {$fmt('home.tab')} ({counts?.tabCount})
+          {$fmt('home.tab')} <strong>{counts?.tabCount}</strong>
         </span>
       </div>
 

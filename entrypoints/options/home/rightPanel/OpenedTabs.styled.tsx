@@ -70,9 +70,14 @@ export const StyledTabItem = styled.div`
   position: relative;
   display: flex;
   align-items: center;
-  padding: 2px 8px;
+  min-height: 30px;
+  padding: 3px 8px;
   gap: 8px;
-  &:hover,
+  border-radius: 8px;
+  transition: background-color 0.15s;
+  &:hover {
+    background: ${props => props.theme.colorFillQuaternary || 'rgba(0, 0, 0, 0.04)'};
+  }
   &.active {
     background: ${props => props.theme.colorPrimaryBg || 'rgba(0, 0, 0, 0.1)'};
   }
@@ -94,7 +99,7 @@ export const StyledTabItem = styled.div`
   .tab-item-title {
     flex: 1;
     overflow: hidden;
-    font-size: 12px;
+    font-size: 13px;
     cursor: pointer;
     color: ${props => props.theme.colorText || '#000'};
     ${StyledEllipsis}

@@ -1,4 +1,4 @@
-import React, { useCallback, useState, memo, useRef } from 'react';
+import React, { useCallback, useState, memo, useRef, useMemo } from 'react';
 import {
   theme,
   Space,
@@ -14,7 +14,7 @@ import {
   CloseOutlined,
   EditOutlined,
   QrcodeOutlined,
-  MenuOutlined,
+  MoreOutlined,
   CopyOutlined,
 } from '@ant-design/icons';
 
@@ -40,6 +40,28 @@ import {
 import TabItemEditModal from './TabItemEditModal';
 
 export type QuickSelectFunc = (tab: TabItem, selected?: boolean) => void;
+
+// 标签页行高（用于分段加载时的占位高度计算）
+export const TAB_ITEM_HEIGHT = 32;
+
+// 拆分展示用的标题和副文本（不修改原数据）：
+// 1. 标题以「 · http(s)://...」结尾时（如从 OneTab 导入的数据），把链接部分作为副文本弱化展示
+// 2. 否则副文本展示域名
+const TITLE_URL_SUFFIX_REG = /^(.*\S)\s+·\s+(https?:\/\/\S+)$/;
+export function getTabDisplayText(title?: string, url?: string) {
+  const text = title || '';
+  const matched = text.match(TITLE_URL_SUFFIX_REG);
+  if (matched) {
+    return { main: matched[1], sub: matched[2] };
+  }
+  let host = '';
+  try {
+    host = url ? new URL(url).hostname : '';
+  } catch {
+    host = '';
+  }
+  return { main: text || url || '', sub: host };
+}
 
 type TabItemProps = TabItem & {
   tag: Pick<TagItem, 'isLocked' | 'isStarred'>;
@@ -264,6 +286,11 @@ export default memo(function TabListItem({
     [onQuickSelect],
   );
 
+  const displayText = useMemo(
+    () => getTabDisplayText(tab.title, tab.url),
+    [tab.title, tab.url],
+  );
+
   const draggingListener = (value: boolean) => {
     setIsDragging(value);
     if (value) setTooltipVisible(false);
@@ -303,36 +330,12 @@ export default memo(function TabListItem({
         data-id={tabId}
         $bgColor={highlight ? token.colorWarningHover : ''}
       >
-        {/* icon tab remove */}
-        <StyledActionIconBtn
-          className="tab-item-btn btn-remove"
-          $size="16"
-          title={$fmt('common.remove')}
-          $hoverColor={ENUM_COLORS.red}
-          onClick={handleTabRemove}
-        >
-          <CloseOutlined />
-        </StyledActionIconBtn>
         {/* checkbox */}
         <Checkbox
           className="checkbox-item"
           value={tab.tabId}
           onChange={handleSelectChange}
         ></Checkbox>
-        <Dropdown
-          menu={{ items: moreItems, onClick: onMoreItemClick }}
-          trigger={['click']}
-          destroyPopupOnHide
-        >
-          <StyledActionIconBtn
-            className="tab-item-btn btn-more"
-            $size="16"
-            title={$fmt('common.more')}
-          >
-            <MenuOutlined />
-          </StyledActionIconBtn>
-        </Dropdown>
-
         {/* icon tab favicon */}
         <Favicon pageUrl={tab.url!} favIconUrl={tab.favIconUrl}></Favicon>
         {/* tab title */}
@@ -344,9 +347,36 @@ export default memo(function TabListItem({
             draggable={false}
             onClick={onTabOpen}
           >
-            {tab.title}
+            <span className="tab-item-title-text">{displayText.main}</span>
+            {displayText.sub && (
+              <span className="tab-item-sub-text">{displayText.sub}</span>
+            )}
           </a>
         </StyledTabTitle>
+        <Dropdown
+          menu={{ items: moreItems, onClick: onMoreItemClick }}
+          trigger={['click']}
+          destroyPopupOnHide
+        >
+          <StyledActionIconBtn
+            className="tab-item-btn btn-more"
+            $size="16"
+            title={$fmt('common.more')}
+          >
+            <MoreOutlined />
+          </StyledActionIconBtn>
+        </Dropdown>
+
+        {/* icon tab remove */}
+        <StyledActionIconBtn
+          className="tab-item-btn btn-remove"
+          $size="16"
+          title={$fmt('common.remove')}
+          $hoverColor={ENUM_COLORS.red}
+          onClick={handleTabRemove}
+        >
+          <CloseOutlined />
+        </StyledActionIconBtn>
       </StyledTabItemWrapper>
 
       {/* 删除确认弹窗holder */}

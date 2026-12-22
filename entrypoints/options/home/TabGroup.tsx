@@ -37,7 +37,7 @@ import EditInput from '../components/EditInput';
 
 import { HomeContext } from './hooks/treeData';
 import { eventEmitter } from './hooks/homeCustomEvent';
-import TabListItem, { type QuickSelectFunc } from './TabListItem';
+import TabListItem, { type QuickSelectFunc, TAB_ITEM_HEIGHT } from './TabListItem';
 import {
   StyledGroupWrapper,
   StyledGroupStickyHeader,
@@ -503,7 +503,7 @@ function TabGroup({
   const [rendering, setRendering] = useState(true);
   const [loading, setLoading] = useState(true);
   const tabListHeight = useMemo(() => {
-    return tabList.length * 28 || 20;
+    return tabList.length * TAB_ITEM_HEIGHT || 20;
   }, [tabList]);
 
   const [blockIndex, setBlockIndex] = useState<number>(1);
@@ -536,28 +536,28 @@ function TabGroup({
   return (
     <>
       <StyledGroupWrapper
-        className={classNames('tab-group-wrapper', isLocked && 'locked')}
+        className={classNames(
+          'tab-group-wrapper',
+          isLocked && 'locked',
+          selected && 'selected',
+        )}
         data-gid={groupId}
-        $bgColor={selected ? token.colorPrimaryBg : token.colorBgContainer}
+        $bgColor={token.colorBgContainer}
         ref={groupRef}
       >
         {/* 标签组 header + tab 操作区域（sticky 置顶） */}
-        <StyledGroupStickyHeader
-          $bgColor={selected ? token.colorPrimaryBg : token.colorBgContainer}
-        >
+        <StyledGroupStickyHeader $bgColor={token.colorBgContainer}>
           <StyledGroupHeader className="group-header select-none">
             <div className="group-header-top">
               {(isLocked || isStarred) && (
                 <div className="group-status-wrapper">
                   {isLocked && (
                     <LockFilled
-                      style={{ fontSize: '22px', color: token.colorPrimaryHover }}
+                      style={{ fontSize: '15px', color: token.colorTextTertiary }}
                     />
                   )}
                   {isStarred && (
-                    <StarFilled
-                      style={{ fontSize: '22px', color: token.colorPrimaryHover }}
-                    />
+                    <StarFilled style={{ fontSize: '15px', color: token.colorWarning }} />
                   )}
                 </div>
               )}
@@ -567,9 +567,9 @@ function TabGroup({
                   disabled={
                     !allowGroupActions.includes('rename') || tagLocked || isLocked
                   }
-                  maxWidth={240}
-                  fontSize={20}
-                  iconSize={16}
+                  maxWidth={360}
+                  fontSize={17}
+                  iconSize={14}
                   height={30}
                   onValueChange={value =>
                     onChange?.({ groupName: value || UNNAMED_GROUP })
@@ -577,7 +577,7 @@ function TabGroup({
                 ></EditInput>
               </div>
               <div className="group-info">
-                <span className="tab-count" style={{ color: ENUM_COLORS.volcano }}>
+                <span className="tab-count">
                   {$fmt({
                     id: 'home.tab.count',
                     values: { count: tabList?.length || 0 },
@@ -585,11 +585,14 @@ function TabGroup({
                 </span>
                 <span className="group-create-time">{createTime || ''}</span>
               </div>
+              <div className="group-actions-wrapper">
+                <ActionBtnList
+                  actionBtnStyle={actionBtnStyle}
+                  gap={2}
+                  {...groupActions}
+                ></ActionBtnList>
+              </div>
             </div>
-            <ActionBtnList
-              actionBtnStyle={actionBtnStyle}
-              {...groupActions}
-            ></ActionBtnList>
           </StyledGroupHeader>
 
           {/* tab 选择、操作区域 */}
@@ -604,7 +607,11 @@ function TabGroup({
                 ></Checkbox>
                 <span
                   className="selected-count-text"
-                  style={{ color: ENUM_COLORS.volcano }}
+                  style={{
+                    color: selectedTabIds.length
+                      ? token.colorPrimary
+                      : token.colorTextTertiary,
+                  }}
                 >
                   {`${selectedTabIds.length} / ${tabList?.length}`}
                 </span>
@@ -614,6 +621,7 @@ function TabGroup({
                   actionBtnStyle={actionBtnStyle}
                   outerList={selectedTabsActions}
                   iconSize={14}
+                  gap={2}
                 ></ActionBtnList>
               )}
             </StyledTabActions>

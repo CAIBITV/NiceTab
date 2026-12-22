@@ -4,6 +4,7 @@ import { CloseOutlined, MenuOutlined, MoreOutlined } from '@ant-design/icons';
 import { omit } from 'lodash-es';
 
 import type { OpenMode } from '~/entrypoints/common/openUtils';
+import type { TagItem } from '~/entrypoints/types';
 import {
   toMenuItems,
   type ActionOptionItem,
@@ -11,6 +12,7 @@ import {
 import { eventEmitter, useIntlUtls } from '~/entrypoints/common/hooks/global';
 import { ENUM_COLORS, UNNAMED_TAG, UNNAMED_GROUP } from '~/entrypoints/common/constants';
 import { StyledActionIconBtn } from '~/entrypoints/common/style/Common.styled';
+import { getTagDisplayName, STAGING_AREA_DEFAULT_NAME } from '~/entrypoints/common/utils';
 import EditInput from '~/entrypoints/options/components/EditInput';
 import DropComponent from '~/entrypoints/common/components/DropComponent';
 
@@ -130,6 +132,23 @@ function RenderTreeNode({ node, onAction }: RenderTreeNodeProps) {
     [onAction],
   );
 
+  // 中转站重命名：清空或改回默认文案时，恢复为默认名称（界面继续展示多语言文案）
+  const handleStagingAreaRename = useCallback(
+    (value?: string) => {
+      const name = value?.trim();
+      const stagingAreaLabel = $fmt('home.stagingArea');
+      onAction?.({
+        actionType: 'tag',
+        node,
+        actionName: 'rename',
+        data: {
+          tagName: !name || name === stagingAreaLabel ? STAGING_AREA_DEFAULT_NAME : name,
+        },
+      });
+    },
+    [$fmt, node, onAction],
+  );
+
   const handleRenameChange = useCallback(
     (value?: string) => {
       const fieldKey = node.type === 'tag' ? 'tagName' : 'groupName';
@@ -226,7 +245,20 @@ function RenderTreeNode({ node, onAction }: RenderTreeNodeProps) {
           <span style={{ marginRight: '4px' }}>{node.icon}</span>
           {isStaticTag ? (
             <span className="tree-node-title static">
-              {$fmt('home.stagingArea') || node.title}
+              <EditInput
+                value={getTagDisplayName(
+                  node.originData as TagItem,
+                  $fmt('home.stagingArea'),
+                )}
+                disabled={isLocked}
+                visible={!isLocked}
+                fontSize={14}
+                iconSize={14}
+                onValueChange={handleStagingAreaRename}
+                onEditingStatusChange={handleEditingStatusChange}
+                onClick={handleInputClick}
+                onContextMenu={e => e.stopPropagation()}
+              ></EditInput>
             </span>
           ) : (
             <span className="tree-node-title">
@@ -244,6 +276,9 @@ function RenderTreeNode({ node, onAction }: RenderTreeNodeProps) {
             </span>
           )}
 
+          {node.type === 'tag' && (
+            <span className="tree-node-count">{node.children?.length || 0}</span>
+          )}
           <span className="tree-node-icon-group">
             <Dropdown
               {...dropdownProps}
