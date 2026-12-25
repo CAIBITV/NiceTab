@@ -104,6 +104,8 @@ export const StyledSidebarWrapper = styled(SidebarLayout)<{
 export const StyledTreeNodeItem = styled.div<{ theme: StyledThemeProps }>`
   display: flex;
   align-items: center;
+  /* 始终占满一行（1lh 为目录树的行高）并垂直居中，悬停隐藏数量时名称不会上移 */
+  min-height: 1lh;
   padding-right: 8px; // 防止滚动条出现时，内容被遮挡
   cursor: pointer;
   .tree-node-title {
