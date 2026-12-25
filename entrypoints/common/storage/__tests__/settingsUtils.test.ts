@@ -52,6 +52,10 @@ describe('SettingsUtils', () => {
       expect(settingsUtils.initialSettings.allowDuplicateTabs).toBe(true);
     });
 
+    it('升级前保存的设置没有整组移除选项时，默认移除', async () => {
+      expect(settingsUtils.initialSettings.deleteGroupAfterRestore).toBe(true);
+    });
+
     it('deleteAfterRestore 默认为 false', () => {
       expect(settingsUtils.initialSettings.deleteAfterRestore).toBe(false);
     });

@@ -23,6 +23,7 @@ import useTagActions from '../hooks/tagActions';
 import { StyledTreeNodeItem } from '../Home.styled';
 import { type TreeDataHookProps } from '../hooks/treeData';
 import { eventEmitter as homeEventEmitter } from '../hooks/homeCustomEvent';
+import IconPicker from './IconPicker';
 
 // 渲染 treeNode 节点
 function RenderTreeNode({ node, onAction }: RenderTreeNodeProps) {
@@ -160,6 +161,13 @@ function RenderTreeNode({ node, onAction }: RenderTreeNodeProps) {
     [onAction],
   );
 
+  const handleIconChange = useCallback(
+    (icon?: string) => {
+      onAction?.({ actionType: node.type, node, actionName: 'rename', data: { icon } });
+    },
+    [node, onAction],
+  );
+
   // 这个 onTabItemDrop 只是为了方便右侧面板的标签页拖拽到左侧树的标签组，左侧树中的 分类和标签组的拖拽由 antd 的 Tree 组件自带实现
   const onTabItemDrop: TreeDataHookProps['handleTabItemDrop'] = useCallback(
     params => {
@@ -240,7 +248,15 @@ function RenderTreeNode({ node, onAction }: RenderTreeNodeProps) {
         onOpenChange={open => setOpenMenu(open ? 'contextMenu' : null)}
       >
         <StyledTreeNodeItem ref={nodeRef} className="tree-node-item">
-          <span style={{ marginRight: '4px' }}>{node.icon}</span>
+          <span style={{ display: 'flex', marginRight: '2px' }}>
+            <IconPicker
+              icon={node.originData?.icon}
+              disabled={!!isLocked}
+              onChange={handleIconChange}
+            >
+              {node.icon}
+            </IconPicker>
+          </span>
           {isStagingAreaTag ? (
             <span className="tree-node-title">
               <EditInput

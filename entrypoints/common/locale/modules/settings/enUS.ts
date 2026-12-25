@@ -53,7 +53,9 @@ const enUS: Record<LocaleKey, string> = {
 
   /* 打开标签页配置 */
   'settings.restoreInNewWindow': 'Open tab group in a new window?',
-  'settings.deleteAfterRestore': 'Remove tabs from the NiceTab list after opening tabs or tab group?',
+  'settings.deleteGroupAfterRestore': 'Remove a tab group from the NiceTab list after opening the whole group?',
+  'settings.deleteGroupAfterRestore.yes': 'Remove (can be restored from the Recycle Bin, locked groups remain)',
+  'settings.deleteAfterRestore': 'Remove tabs from the NiceTab list after opening tabs?',
   'settings.deleteAfterRestore.yes': 'Remove (locked tabs remain)',
   'settings.deleteAfterRestore.no': 'Keep all (recommended)',
   'settings.discardWhenOpenTabs': 'Auto-hibernate when opening multiple tabs?',

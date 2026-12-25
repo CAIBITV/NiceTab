@@ -201,7 +201,10 @@ export function mergeGroupsAndTabs({
     },
     (prev, curr) => {
       const mergedTabList = getUniqueList([...prev.tabList, ...curr.tabList], 'url');
-      return { ...prev, tabList: mergedTabList };
+      // 图标以原列表为准，原列表没有时采用新插入的
+      const [target, inserted] = insertPosition === 'top' ? [curr, prev] : [prev, curr];
+      const icon = target.icon || inserted.icon;
+      return { ...prev, ...(icon && { icon }), tabList: mergedTabList };
     },
   );
 
@@ -2044,6 +2047,7 @@ export default class TabListUtils {
     for (let tag of source) {
       const mapTag = targetMap.get(getKey(tag));
       if (mapTag) {
+        if (!mapTag.icon && tag.icon) mapTag.icon = tag.icon;
         mapTag.groupList = mergeGroupsAndTabs({
           targetList: mapTag.groupList,
           insertList: tag.groupList,

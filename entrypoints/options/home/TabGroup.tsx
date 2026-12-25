@@ -28,6 +28,7 @@ import DndComponent, {
   type DraggableStateItem,
 } from '~/entrypoints/common/components/DndComponent';
 import DropComponent from '~/entrypoints/common/components/DropComponent';
+import { TabGroupIcon } from '~/entrypoints/common/components/TagIcons';
 import type { OpenMode } from '~/entrypoints/common/openUtils';
 import ActionBtnList, {
   type ActionOptionItem,
@@ -60,6 +61,7 @@ import {
   type ActionOption,
 } from './constants';
 import MoveToModal from './MoveToModal';
+import IconPicker from './components/IconPicker';
 import useMoveTo from './hooks/moveTo';
 import useMultiSelection from './hooks/multiSelection';
 import useGroupActions from './hooks/groupActions.tsx';
@@ -98,6 +100,7 @@ function TabGroup({
   tagLocked,
   groupId,
   groupName,
+  icon,
   createTime,
   tabList,
   isLocked,
@@ -561,6 +564,14 @@ function TabGroup({
                   )}
                 </div>
               )}
+              {/* 锁定和星标状态已单独展示 */}
+              <IconPicker
+                icon={icon}
+                disabled={!allowGroupActions.includes('rename') || tagLocked || isLocked}
+                onChange={icon => onChange?.({ icon })}
+              >
+                <TabGroupIcon icon={icon} style={{ fontSize: '16px' }} />
+              </IconPicker>
               <div className="group-name-wrapper">
                 <EditInput
                   value={groupName || UNNAMED_GROUP}

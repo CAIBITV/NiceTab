@@ -51,7 +51,9 @@ const zhCN = {
 
   /* 打开标签页配置 */
   'settings.restoreInNewWindow': '是否在新窗口打开标签组{mark}',
-  'settings.deleteAfterRestore': '打开标签页/标签组时-是否自动删除标签页{mark}',
+  'settings.deleteGroupAfterRestore': '打开整个标签组时-是否从列表中移除{mark}',
+  'settings.deleteGroupAfterRestore.yes': '从NiceTab列表中移除（可在回收站还原，仍保留锁定的标签组）',
+  'settings.deleteAfterRestore': '打开标签页时-是否自动删除标签页{mark}',
   'settings.deleteAfterRestore.yes': '从NiceTab列表中删除（仍保留锁定的标签页）',
   'settings.deleteAfterRestore.no': '保留在NiceTab列表中（推荐）',
   'settings.discardWhenOpenTabs': '打开多个标签页时是否自动休眠{mark}',

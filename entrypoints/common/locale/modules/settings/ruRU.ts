@@ -70,6 +70,8 @@ const ruRU: Record<LocaleKey, string> = {
     'Объединять дубликаты групп (отправляемые группы с одноимёнными группами верхнего уровня)',
 
   'settings.restoreInNewWindow': 'Открывать группу вкладок в новом окне?',
+  'settings.deleteGroupAfterRestore': 'Удалять группу из списка NiceTab после открытия всей группы?',
+  'settings.deleteGroupAfterRestore.yes': 'Удалять (можно восстановить из корзины, заблокированные группы остаются)',
   'settings.deleteAfterRestore':
     'Удалять вкладки из списка NiceTab после открытия?',
   'settings.deleteAfterRestore.yes': 'Удалять (заблокированные вкладки остаются)',

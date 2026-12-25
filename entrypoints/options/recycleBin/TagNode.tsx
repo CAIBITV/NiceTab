@@ -77,7 +77,7 @@ export default function TagNode({
 
   return (
     <StyledTagNode>
-      <TagIcon isLocked={tag.isLocked} style={{ fontSize: '16px' }} />
+      <TagIcon icon={tag.icon} isLocked={tag.isLocked} style={{ fontSize: '16px' }} />
       <div className="tag-name">
         {/* ID 为 0 的记录（含旧版中转站）会还原到一级 */}
         {getTagDisplayName(

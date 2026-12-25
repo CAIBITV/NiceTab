@@ -1006,7 +1006,9 @@ describe('treeData', () => {
       async outcome => {
         await settingsUtils.setSettings({
           ...(await settingsUtils.getSettings()),
-          deleteAfterRestore: outcome !== 'keep',
+          // 整组和单个标签页的设置互不影响，另一项始终取相反值
+          deleteAfterRestore: (mode === 'selection') === (outcome !== 'keep'),
+          deleteGroupAfterRestore: (mode === 'group') === (outcome !== 'keep'),
         });
         const { result } = renderHook(() => useTreeData(), { wrapper: createWrapper() });
         await waitFor(() => expect(result.current.loading).toBe(false));
@@ -1063,7 +1065,7 @@ describe('treeData', () => {
     async lock => {
       await settingsUtils.setSettings({
         ...(await settingsUtils.getSettings()),
-        deleteAfterRestore: true,
+        deleteGroupAfterRestore: true,
       });
       const { result } = renderHook(() => useTreeData(), { wrapper: createWrapper() });
       await waitFor(() => expect(result.current.loading).toBe(false));
@@ -1108,7 +1110,7 @@ describe('treeData', () => {
     it('新窗口恢复第二组失败时只提交第一组的删除', async () => {
       await settingsUtils.setSettings({
         ...(await settingsUtils.getSettings()),
-        deleteAfterRestore: true,
+        deleteGroupAfterRestore: true,
         restoreInNewWindow: true,
       });
       const { result } = renderHook(() => useTreeData(), { wrapper: createWrapper() });

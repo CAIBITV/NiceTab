@@ -10,6 +10,7 @@ import useTooltipOption from '~/entrypoints/common/hooks/tooltipOption';
 const {
   RESTORE_IN_NEW_WINDOW,
   DELETE_AFTER_RESTORE,
+  DELETE_GROUP_AFTER_RESTORE,
   SILENT_OPEN_TAB_MODIFIER_KEY,
   OPEN_TAB_MODIFIER_KEY,
   UNNAMED_GROUP_RESTORE_AS_GROUP,
@@ -44,7 +45,20 @@ export default function FormModuleOpen(
           <Radio value={false}>{$fmt('common.no')}</Radio>
         </Radio.Group>
       </Form.Item>
-      {/* 打开标签页/标签组时是否从列表中删除 */}
+      {/* 打开整个标签组时是否从列表中移除 */}
+      <Form.Item<SettingsProps>
+        label={$fmt({
+          id: `settings.${DELETE_GROUP_AFTER_RESTORE}`,
+          values: { mark: '：' },
+        })}
+        name={DELETE_GROUP_AFTER_RESTORE}
+      >
+        <Radio.Group>
+          <Radio value={true}>{$fmt(`settings.${DELETE_GROUP_AFTER_RESTORE}.yes`)}</Radio>
+          <Radio value={false}>{$fmt(`settings.${DELETE_AFTER_RESTORE}.no`)}</Radio>
+        </Radio.Group>
+      </Form.Item>
+      {/* 打开标签页时是否从列表中删除 */}
       <Form.Item<SettingsProps>
         label={$fmt({
           id: `settings.${DELETE_AFTER_RESTORE}`,

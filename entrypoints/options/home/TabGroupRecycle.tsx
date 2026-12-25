@@ -11,6 +11,7 @@ import {
 import { GroupItem, TabItem } from '~/entrypoints/types';
 import { StyledActionIconBtn } from '~/entrypoints/common/style/Common.styled';
 import { UNNAMED_GROUP } from '~/entrypoints/common/constants';
+import { TabGroupIcon } from '~/entrypoints/common/components/TagIcons';
 import { useIntlUtls } from '~/entrypoints/common/hooks/global';
 
 import EditInput from '../components/EditInput';
@@ -42,6 +43,7 @@ const defaultTabActions = ['open', 'remove'];
 function TabGroup({
   groupId,
   groupName,
+  icon,
   createTime,
   tabList,
   isLocked,
@@ -175,6 +177,7 @@ function TabGroup({
                 )}
               </div>
             )}
+            {icon && <TabGroupIcon icon={icon} style={{ fontSize: '16px' }} />}
             <div className="group-name-wrapper">
               <EditInput
                 value={groupName || UNNAMED_GROUP}

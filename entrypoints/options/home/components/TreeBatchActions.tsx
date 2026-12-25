@@ -72,7 +72,8 @@ const StyledMergeChoices = styled(Radio.Group)`
   }
 `;
 
-const { CONFIRM_BEFORE_DELETING_GROUPS, DELETE_AFTER_RESTORE } = ENUM_SETTINGS_PROPS;
+const { CONFIRM_BEFORE_DELETING_GROUPS, DELETE_GROUP_AFTER_RESTORE } =
+  ENUM_SETTINGS_PROPS;
 
 export default function TreeBatchActions({
   groupRefs,
@@ -200,7 +201,7 @@ export default function TreeBatchActions({
         .map(group => groupTarget(group));
       const settings = await settingsUtils.getSettings();
       const { processedIds } = await openSaved(targets, mode);
-      if (settings[DELETE_AFTER_RESTORE] && processedIds.length) {
+      if (settings[DELETE_GROUP_AFTER_RESTORE] && processedIds.length) {
         const removedIds = await requestTabGroupRemoval(processedIds);
         if (removedIds.length) await reloadOtherAdminPage();
       }
@@ -392,12 +393,20 @@ export default function TreeBatchActions({
                 >
                   <StyledCascadeListItem as="span">
                     <span className="tag-name" title={tagName}>
-                      <TagIcon isLocked={tag.isLocked} aria-hidden="true" />
+                      <TagIcon
+                        icon={tag.icon}
+                        isLocked={tag.isLocked}
+                        aria-hidden="true"
+                      />
                       <span className="text">{tagName}</span>
                     </span>
                     <span className="divider">{'>'}</span>
                     <span className="group-name" title={groupLabel}>
-                      <TabGroupIcon isLocked={group.isLocked} aria-hidden="true" />
+                      <TabGroupIcon
+                        icon={group.icon}
+                        isLocked={group.isLocked}
+                        aria-hidden="true"
+                      />
                       <span className="text">{groupLabel}</span>
                     </span>
                     {skipped && (

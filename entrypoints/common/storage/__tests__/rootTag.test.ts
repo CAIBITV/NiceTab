@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing';
 import { extContentImporter } from '~/entrypoints/common/utils/importExport';
 import type { GroupItem, TagItem } from '~/entrypoints/types';
@@ -150,4 +150,34 @@ describe('导入与同步', () => {
       ).toHaveLength(1);
     },
   );
+});
+
+it('自定义图标随导出、同步、删除和还原保留，冲突时以本地为准', async () => {
+  const withIcons = (tagIcon?: string, groupIcon?: string) => [
+    root([]),
+    { ...tag('A', []), icon: tagIcon, groupList: [{ ...group('a'), icon: groupIcon }] },
+  ];
+  const icons = async () => {
+    const item = (await stored()).find(t => t.tagName === 'A')!;
+    return [item.icon, item.groupList[0].icon];
+  };
+  await seed(withIcons('📚', '⭐'));
+  const content = JSON.stringify(await tabListUtils.exportTags());
+
+  await seed(withIcons());
+  await tabListUtils.importTags(extContentImporter.niceTab(content), 'merge');
+  expect(await icons()).toEqual(['📚', '⭐']);
+
+  await seed(withIcons('🔥', '💡'));
+  await tabListUtils.importTags(extContentImporter.niceTab(content), 'merge');
+  expect(await icons()).toEqual(['🔥', '💡']);
+
+  await seed(withIcons('📚', '⭐'));
+  await tabListUtils.getTagList();
+  await tabListUtils.removeTag('id-A');
+  // 删除分类时，回收站在后台写入
+  await vi.waitFor(async () => expect(await recycleUtils.getTagList()).toHaveLength(1));
+  const [entry] = await recycleUtils.getTagList();
+  await recycleUtils.recoverTag(entry);
+  expect(await icons()).toEqual(['📚', '⭐']);
 });

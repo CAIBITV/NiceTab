@@ -129,6 +129,7 @@ The List page uses a `Category > Tab Group > Tab` hierarchical structure for tab
 
 The left Directory Tree functions like a file explorer, managing Categories (first level) and Tab Groups (second level). It supports search, expand/collapse, drag-and-drop reordering, locking, and cross-category moving.
 - **Top-level tab groups**: Sent tabs are saved at the top level by default. They are shown at the top of the list and do not belong to any category. You can drag or move them into any category, or drag a group into the gap between categories to move it back to the top level. The former Staging Area is now a regular category that can be renamed, reordered, locked and deleted.
+- **Custom icons**: Click the icon in front of a category or tab group name to pick a line icon or an emoji, enter any emoji or character, or restore the default icon. Locked items cannot be changed.
 - You can create, expand, collapse, and delete categories. Lock a category to protect it from accidental deletion or moves.
 - The categories support creating tab groups, one-click moving of tab groups from a category to other categories.
 - You can rename and delete categories and tab groups. Drag a tab group to move it to another category.
@@ -235,7 +236,8 @@ The window you choose takes precedence over the default setting. Clicking a tab 
 | Item | Description | Default Value | Key Index |
 | --- | --- | --- | --- |
 | Open tab group in a new window? | Sets the default window for opening a group when you leave the destination unspecified. | No | ★★ |
-| Remove tabs from the NiceTab list after opening tabs or tab group? | Removes the groups or individual tabs that opened successfully, depending on what you opened. Items that fail to open or are protected by a category or group lock stay in the list. Leave this off if you use NiceTab to keep bookmarks. | No | ★★★★★ |
+| Remove a tab group from the NiceTab list after opening the whole group? | After you open a tab group, a category or several checked groups, the groups that opened successfully move to the Recycle Bin. Groups that fail to open or are protected by a lock stay in the list. | Yes | ★★★★★ |
+| Remove tabs from the NiceTab list after opening tabs? | Removes the tabs that opened successfully. For whole groups, see the previous setting. Items that fail to open or are protected by a category or group lock stay in the list. Leave this off if you use NiceTab to keep bookmarks. | No | ★★★★★ |
 | Auto-hibernate when opening multiple tabs? | When opening tabs/tab group from the list to the browser, whether to auto hibernate. | No | ★★★★ |
 | Modifier key for opening a tab silently (in background) | When needing to silently open tabs from the list (not automatically activating to the newly opened tab, staying on the management dashboard page), hold this modifier key while left-clicking the tab. You can hold the modifier key and click multiple tabs consecutively to open them; the page won't switch away and interrupt your flow (you can also achieve this with middle-click). | Alt(⌥) | ★★★ |
 | Modifier key for opening a tab in the foreground | By default, clicking a tab in the list opens in the foreground, i.e., the page switches to that tab. | None | ★★★ |

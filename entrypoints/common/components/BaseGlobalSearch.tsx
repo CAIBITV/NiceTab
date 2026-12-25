@@ -56,6 +56,8 @@ const { GLOBAL_SEARCH_DELETE_AFTER_OPEN, DISCARD_WHEN_OPEN_TABS, OPENING_TABS_OR
 export type SearchListItemProps = Pick<TagItem, 'tagId' | 'tagName' | 'static'> &
   Pick<GroupItem, 'groupId' | 'groupName' | 'isLocked'> &
   Pick<TabItem, 'tabId' | 'title' | 'url'> & {
+    tagIcon?: string;
+    groupIcon?: string;
     tagLocked?: boolean;
     groupLocked?: boolean;
   };
@@ -68,6 +70,8 @@ function toSearchListItem(
   return {
     ...pick(tag, ['tagId', 'tagName', 'static', 'isRoot']),
     ...pick(group, ['groupId', 'groupName']),
+    tagIcon: tag.icon,
+    groupIcon: group.icon,
     tagLocked: tag.isLocked,
     groupLocked: group.isLocked,
     isLocked: tag.isLocked || group.isLocked,
@@ -156,7 +160,7 @@ export function SearchListItem({
             )}
             // onClick={() => onAction?.('tag', option)}
           >
-            <TagIcon isLocked={option.tagLocked} />
+            <TagIcon icon={option.tagIcon} isLocked={option.tagLocked} />
             {/* {option.tagName} */}
             <span className="text">
               {getTagDisplayName(
@@ -172,7 +176,7 @@ export function SearchListItem({
             title={option.groupName}
             // onClick={() => onAction?.('tabGroup', option)}
           >
-            <TabGroupIcon isLocked={option.groupLocked} />
+            <TabGroupIcon icon={option.groupIcon} isLocked={option.groupLocked} />
             <span className="text">{option.groupName}</span>
           </div>
           <div className="divider">{'>'}</div>

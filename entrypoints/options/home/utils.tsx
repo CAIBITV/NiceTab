@@ -23,7 +23,7 @@ export const getTreeData = (tagList: TagItem[]): TreeDataNodeTag[] => {
     title: tag.tagName,
     isLeaf: false,
     disableCheckbox: !tag.groupList?.length,
-    icon: <TagIcon isLocked={tag.isLocked} />,
+    icon: <TagIcon icon={tag.icon} isLocked={tag.isLocked} />,
     originData: { ...tag, createTime: newCreateTime(tag.createTime) },
     children: tag?.groupList?.map(group => {
       return {
@@ -33,7 +33,13 @@ export const getTreeData = (tagList: TagItem[]): TreeDataNodeTag[] => {
         key: group.groupId,
         title: group.groupName,
         isLeaf: true,
-        icon: <TabGroupIcon isLocked={group.isLocked} isStarred={group.isStarred} />,
+        icon: (
+          <TabGroupIcon
+            icon={group.icon}
+            isLocked={group.isLocked}
+            isStarred={group.isStarred}
+          />
+        ),
         originData: { ...group, createTime: newCreateTime(group.createTime) },
       };
     }),
@@ -117,6 +123,14 @@ export function resolveTreeDrop(
   };
 }
 
+// 取首个可见字符，由多个码点组成的表情视为一个字符
+export function getFirstGrapheme(text: string): string {
+  const value = text.trim();
+  if (!Intl.Segmenter) return Array.from(value)[0] || '';
+  const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+  return [...segmenter.segment(value)][0]?.segment || '';
+}
+
 // 默认选中的分类：一级没有标签组时，跳过界面上不可见的一级容器
 export const getDefaultTag = (treeData: TreeDataNodeTag[]) =>
   treeData.find(tag => !tag.originData.isRoot || tag.children?.length) || treeData[0];
@@ -159,7 +173,7 @@ export const getCascaderData = async (
     value: tag.tagId,
     label: (
       <div className="cascader-label-custom cascader-label-tag">
-        <TagIcon isLocked={tag.isLocked} />
+        <TagIcon icon={tag.icon} isLocked={tag.isLocked} />
         <span className="label-name">
           {getTagDisplayName(
             tag,
@@ -178,7 +192,7 @@ export const getCascaderData = async (
         value: group.groupId,
         label: (
           <div className="cascader-label-custom cascader-label-group">
-            <TabGroupIcon isLocked={group.isLocked} />
+            <TabGroupIcon icon={group.icon} isLocked={group.isLocked} />
             <span className="label-name">{group.groupName}</span>
           </div>
         ),
@@ -206,7 +220,7 @@ export const getTotalCascaderData = async (
     value: tag.tagId,
     label: (
       <div className="cascader-label-custom cascader-label-tag">
-        <TagIcon isLocked={tag.isLocked} />
+        <TagIcon icon={tag.icon} isLocked={tag.isLocked} />
         <span className="label-name">
           {getTagDisplayName(
             tag,
@@ -224,7 +238,7 @@ export const getTotalCascaderData = async (
         value: group.groupId,
         label: (
           <div className="cascader-label-custom cascader-label-group">
-            <TabGroupIcon isLocked={group.isLocked} />
+            <TabGroupIcon icon={group.icon} isLocked={group.isLocked} />
             <span className="label-name">{group.groupName}</span>
           </div>
         ),

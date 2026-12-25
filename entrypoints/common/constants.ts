@@ -229,7 +229,8 @@ export enum ENUM_SETTINGS_PROPS {
   ALLOW_DUPLICATE_GROUPS = 'allowDuplicateGroups', // 同一个分类中是否允许重复的标签组
   /* 打开标签页配置 */
   RESTORE_IN_NEW_WINDOW = 'restoreInNewWindow', // 是否在新窗口打开标签组
-  DELETE_AFTER_RESTORE = 'deleteAfterRestore', // 恢复标签页/标签组时是否从列表中删除
+  DELETE_AFTER_RESTORE = 'deleteAfterRestore', // 恢复标签页时是否从列表中删除
+  DELETE_GROUP_AFTER_RESTORE = 'deleteGroupAfterRestore', // 恢复整个标签组时是否从列表中移除
   DISCARD_WHEN_OPEN_TABS = 'discardWhenOpenTabs', // 是否以休眠方式打开标签页
   SILENT_OPEN_TAB_MODIFIER_KEY = 'silentOpenTabModifierKey', // 静默打开标签页的修饰键
   OPEN_TAB_MODIFIER_KEY = 'openTabModifierKey', // 前台打开标签页的修饰键

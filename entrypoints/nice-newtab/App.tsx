@@ -19,7 +19,7 @@ import { openAdminRoutePage } from '~/entrypoints/common/tabs';
 import { ENUM_SETTINGS_PROPS, ENUM_ACTION_NAME } from '~/entrypoints/common/constants';
 import { GlobalStyle } from '~/entrypoints/common/style/Common.styled';
 import { GlobalSearchPanel } from '~/entrypoints/common/components/BaseGlobalSearch';
-import { TagIcon } from '~/entrypoints/common/components/TagIcons';
+import { TagIcon, TabGroupIcon } from '~/entrypoints/common/components/TagIcons';
 import { useGlobalSearchPanel } from '~/entrypoints/common/hooks/globalSearch';
 import SendTargetActionHolder, {
   type SendTargetActionHolderProps,
@@ -40,6 +40,8 @@ interface UnionGroupItem {
   tagName: string;
   tagStatic?: boolean;
   tagIsRoot?: boolean;
+  tagIcon?: string;
+  groupIcon?: string;
   tagLocked?: boolean;
   groupId: string;
   groupName: string;
@@ -95,6 +97,8 @@ export default function App() {
               tagName: tag.tagName,
               tagStatic: tag.static,
               tagIsRoot: tag.isRoot,
+              tagIcon: tag.icon,
+              groupIcon: g.icon,
               tagLocked: tag.isLocked,
               groupId: g.groupId,
               groupName: g.groupName,
@@ -284,7 +288,7 @@ export default function App() {
                 <StyledGroupHeader>
                   {group.tagName ? (
                     <Tag
-                      icon={<TagIcon isLocked={group.tagLocked} />}
+                      icon={<TagIcon icon={group.tagIcon} isLocked={group.tagLocked} />}
                       color={token.colorPrimary}
                     >
                       {getTagDisplayName(
@@ -299,6 +303,7 @@ export default function App() {
                     </Tag>
                   ) : null}
                   {group.groupLocked && <LockOutlined />}
+                  {group.groupIcon && <TabGroupIcon icon={group.groupIcon} />}
                   <EditInput
                     value={group.groupName}
                     maxWidth={200}

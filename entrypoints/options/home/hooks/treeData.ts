@@ -32,6 +32,7 @@ import { getDefaultTag, getTreeData } from '../utils';
 
 const {
   DELETE_AFTER_RESTORE,
+  DELETE_GROUP_AFTER_RESTORE,
   AUTO_EXPAND_HOME_TREE,
   TAB_INSERT_POSITION,
   RESTORE_IN_NEW_WINDOW,
@@ -235,7 +236,7 @@ export function useTreeData() {
         destination,
         category && destination === 'current',
       );
-      if (settings[DELETE_AFTER_RESTORE] && processedIds.length) {
+      if (settings[DELETE_GROUP_AFTER_RESTORE] && processedIds.length) {
         const removedIds = await requestTabGroupRemoval(processedIds);
         if (removedIds.length) refreshTreeData();
       }

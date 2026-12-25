@@ -150,7 +150,9 @@ it('删除时排除锁定项，以实际成功删除的组更新勾选和其他�
 });
 
 it('批量打开部分成功时只尝试移除已打开的组', async () => {
-  vi.mocked(settingsUtils.getSettings).mockResolvedValue({ deleteAfterRestore: true });
+  vi.mocked(settingsUtils.getSettings).mockResolvedValue({
+    deleteGroupAfterRestore: true,
+  });
   openSaved.mockResolvedValue({ processedIds: ['b'], failed: true });
   vi.mocked(requestTabGroupRemoval).mockResolvedValue(['b']);
   const { onProcessed, refreshTreeData } = renderActions();
