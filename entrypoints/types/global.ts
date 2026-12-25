@@ -173,6 +173,7 @@ export type SettingsProps = {
   openAdminTabAfterBrowserLaunch?: boolean; // 启动浏览器时是否自动打开管理后台
   openAdminTabAfterWindowCreated?: boolean; // 新开window窗口时是否自动打开管理后台
   autoPinAdminTab?: boolean; // 是否固定管理后台
+  autoHibernateAdminTab?: boolean; // 管理后台在后台停留一段时间后是否自动休眠
   /* 发送标签页配置 */
   showSendTargetModal?: boolean; // 发送标签页时是否显示目标分类选择弹窗
   allowSendPinnedTabs?: boolean; // 是否发送固定标签页

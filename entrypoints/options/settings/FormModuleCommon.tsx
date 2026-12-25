@@ -11,6 +11,7 @@ const {
   OPEN_ADMIN_TAB_AFTER_BROWSER_LAUNCH,
   OPEN_ADMIN_TAB_AFTER_WINDOW_CREATED,
   AUTO_PIN_ADMIN_TAB,
+  AUTO_HIBERNATE_ADMIN_TAB,
 } = ENUM_SETTINGS_PROPS;
 
 export default function FormModuleCommon(
@@ -92,6 +93,20 @@ export default function FormModuleCommon(
         <Radio.Group>
           <Radio value={true}>{$fmt(`settings.${AUTO_PIN_ADMIN_TAB}.yes`)}</Radio>
           <Radio value={false}>{$fmt(`settings.${AUTO_PIN_ADMIN_TAB}.no`)}</Radio>
+        </Radio.Group>
+      </Form.Item>
+
+      {/* 管理后台在后台停留一段时间后是否自动休眠 */}
+      <Form.Item<SettingsProps>
+        label={$fmt({
+          id: `settings.${AUTO_HIBERNATE_ADMIN_TAB}`,
+          values: { mark: '：' },
+        })}
+        name={AUTO_HIBERNATE_ADMIN_TAB}
+      >
+        <Radio.Group>
+          <Radio value={true}>{$fmt(`settings.${AUTO_HIBERNATE_ADMIN_TAB}.yes`)}</Radio>
+          <Radio value={false}>{$fmt(`settings.${AUTO_HIBERNATE_ADMIN_TAB}.no`)}</Radio>
         </Radio.Group>
       </Form.Item>
     </Form.Item>

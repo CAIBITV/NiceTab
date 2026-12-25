@@ -27,6 +27,9 @@ const ruRU: Record<LocaleKey, string> = {
   'settings.autoPinAdminTab': 'Закреплять панель NiceTab?',
   'settings.autoPinAdminTab.yes': 'Закреплять автоматически (рекомендуется)',
   'settings.autoPinAdminTab.no': 'Не закреплять',
+  'settings.autoHibernateAdminTab': 'Усыплять панель NiceTab после 10 минут в фоне?',
+  'settings.autoHibernateAdminTab.yes': 'Усыплять автоматически для экономии памяти, при возврате страница перезагрузится (рекомендуется)',
+  'settings.autoHibernateAdminTab.no': 'Не усыплять',
 
   'settings.showSendTargetModal':
     'Показывать окно выбора папки при отправке вкладок?',

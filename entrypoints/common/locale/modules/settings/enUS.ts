@@ -24,6 +24,9 @@ const enUS: Record<LocaleKey, string> = {
   'settings.autoPinAdminTab': 'Pin NiceTab Admin Page?',
   'settings.autoPinAdminTab.yes': 'Automatically pin (recommended)',
   'settings.autoPinAdminTab.no': 'Do not',
+  'settings.autoHibernateAdminTab': 'Hibernate NiceTab Admin Page after 10 minutes in the background?',
+  'settings.autoHibernateAdminTab.yes': 'Automatically hibernate to free memory, reload when you return (recommended)',
+  'settings.autoHibernateAdminTab.no': 'Do not',
 
   /* 发送标签页配置 */
   'settings.showSendTargetModal': 'Show "Send To" modal when sending tabs?',

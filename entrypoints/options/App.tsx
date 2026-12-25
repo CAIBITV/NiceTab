@@ -84,11 +84,7 @@ import type {
   ThemeTypes,
 } from '~/entrypoints/types';
 import Home from './home/index.tsx';
-import Settings from './settings/index.tsx';
-import ImportExport from './importExport/index.tsx';
-import SyncPage from './sync/index.tsx';
-import RecycleBin from './recycleBin/index.tsx';
-import SnapshotsPage from './snapshots/index.tsx';
+import useAutoHibernate from './hooks/useAutoHibernate';
 import SendTargetActionHolder, {
   type SendTargetActionHolderProps,
 } from '~/entrypoints/options/home/SendTargetActionHolder';
@@ -250,8 +246,14 @@ interface NavProps {
   label: LocaleKeys;
   path: string;
   icon?: JSX.Element;
-  element: JSX.Element;
+  element?: JSX.Element;
+  lazy?: () => Promise<{ Component: React.ComponentType }>;
 }
+
+// 首次打开时才加载页面代码，加载完成前停留在原页面
+const lazyPage = (load: () => Promise<{ default: React.ComponentType }>) => async () => ({
+  Component: (await load()).default,
+});
 
 const navsTemplate: NavProps[] = [
   {
@@ -266,35 +268,35 @@ const navsTemplate: NavProps[] = [
     label: 'common.settings',
     path: '/settings',
     icon: <SettingOutlined />,
-    element: <Settings />,
+    lazy: lazyPage(() => import('./settings/index.tsx')),
   },
   {
     key: 'snapshots',
     label: 'snapshots.title',
     path: '/snapshots',
     icon: <CameraOutlined />,
-    element: <SnapshotsPage />,
+    lazy: lazyPage(() => import('./snapshots/index.tsx')),
   },
   {
     key: 'import-export',
     label: 'common.importExport',
     path: '/import-export',
     icon: <ImportOutlined />,
-    element: <ImportExport />,
+    lazy: lazyPage(() => import('./importExport/index.tsx')),
   },
   {
     key: 'sync',
     label: 'common.sync',
     path: '/sync',
     icon: <SyncOutlined />,
-    element: <SyncPage />,
+    lazy: lazyPage(() => import('./sync/index.tsx')),
   },
   {
     key: 'recycle-bin',
     label: 'common.recycleBin',
     path: '/recycle',
     icon: <RestOutlined />,
-    element: <RecycleBin />,
+    lazy: lazyPage(() => import('./recycleBin/index.tsx')),
   },
 ];
 
@@ -306,7 +308,7 @@ const router = createHashRouter([
         path: '/',
         element: <Home />,
       },
-      ...navsTemplate.map(item => pick(item, ['path', 'element'])),
+      ...navsTemplate.map(item => pick(item, ['path', 'element', 'lazy'])),
     ],
   },
 ]);
@@ -319,6 +321,7 @@ function AppLayout() {
   const { token } = theme.useToken();
   const NiceGlobalContext = useContext(GlobalContext);
   const { updateDetail, updateReload } = useUpdate();
+  useAutoHibernate();
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
   const { $fmt, locale } = useIntlUtls();
   const { urlParams, setSearchParams } = useUrlParams();

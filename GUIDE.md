@@ -210,6 +210,7 @@ General configuration items are easy to understand.
 | Open NiceTab Admin Page after launching the browser? | Literal meaning | Automatically open | ★★ |
 | Open the NiceTab Admin Page when a new window is created? | Literal meaning | No | ★★ |
 | Pin NiceTab Admin Page? | If pinned, the NiceTab Admin Page will be pinned to the left side of the browser window for easy access; of course, you can also choose not to pin to browser, and access via **Popup Panel**, **Right-click Menu**, etc. | Yes | ★★ |
+| Hibernate NiceTab Admin Page after 10 minutes in the background? | Frees the memory used by the Admin Page, which reloads when you return to it. It stays awake on the Settings, Sync and Import/Export pages, while a dialog is open, or while an input box has content. | Yes | ★★★ |
 
 ### Sending Tabs
 

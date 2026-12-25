@@ -64,6 +64,10 @@ describe('SettingsUtils', () => {
       expect(settingsUtils.initialSettings.linkTemplate).toBe('{{url}} | {{title}}');
     });
 
+    it('管理后台默认自动休眠', () => {
+      expect(settingsUtils.initialSettings.autoHibernateAdminTab).toBe(true);
+    });
+
     it('tabCountThreshold 默认为 100', () => {
       expect(settingsUtils.initialSettings.tabCountThreshold).toBe(100);
     });

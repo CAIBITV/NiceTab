@@ -217,6 +217,7 @@ export enum ENUM_SETTINGS_PROPS {
   OPEN_ADMIN_TAB_AFTER_BROWSER_LAUNCH = 'openAdminTabAfterBrowserLaunch', // 启动浏览器时是否自动打开管理后台
   OPEN_ADMIN_TAB_AFTER_WINDOW_CREATED = 'openAdminTabAfterWindowCreated', // 新开window窗口时是否自动打开管理后台
   AUTO_PIN_ADMIN_TAB = 'autoPinAdminTab', // 是否固定管理后台
+  AUTO_HIBERNATE_ADMIN_TAB = 'autoHibernateAdminTab', // 管理后台在后台停留一段时间后是否自动休眠
   /* 发送标签页配置 */
   SHOW_SEND_TARGET_MODAL = 'showSendTargetModal', // 发送标签页时是否显示目标选择弹窗
   ALLOW_SEND_PINNED_TABS = 'allowSendPinnedTabs', // 是否发送固定标签页

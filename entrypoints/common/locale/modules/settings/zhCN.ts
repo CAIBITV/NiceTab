@@ -22,6 +22,9 @@ const zhCN = {
   'settings.autoPinAdminTab': '是否固定NiceTab管理后台{mark}',
   'settings.autoPinAdminTab.yes': '自动固定NiceTab管理后台（推荐）',
   'settings.autoPinAdminTab.no': '不自动固定NiceTab管理后台',
+  'settings.autoHibernateAdminTab': 'NiceTab管理后台在后台停留10分钟后-是否自动休眠{mark}',
+  'settings.autoHibernateAdminTab.yes': '自动休眠以释放内存，切回时重新加载（推荐）',
+  'settings.autoHibernateAdminTab.no': '不自动休眠',
 
   /* 发送标签页配置 */
   'settings.showSendTargetModal': '发送标签页时-是否展示指定目录选择框：',
