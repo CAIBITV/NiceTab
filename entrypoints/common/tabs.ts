@@ -493,6 +493,44 @@ async function sendRightTabs(targetData: SendTargetProps = {}, currTab?: Tabs.Ta
   cancelHighlightTabs();
 }
 
+// 按标签栏顺序分段：连续的非标签组标签页为一段，每个标签组为一段
+function getTabSegments(tabs: Tabs.Tab[]) {
+  const segments: Tabs.Tab[][] = [];
+  let prevGroupId: number | undefined;
+  [...tabs]
+    .sort((a, b) => a.index - b.index)
+    .forEach(tab => {
+      const groupId = tab.groupId || -1;
+      if (!segments.length || groupId !== prevGroupId) segments.push([]);
+      segments[segments.length - 1].push(tab);
+      prevGroupId = groupId;
+    });
+  return segments;
+}
+// 发送当前窗口中最靠前的一段可发送标签页
+async function sendFirstSegment(targetData: SendTargetProps) {
+  const tabs = await browser.tabs.query({ currentWindow: true });
+  const settings = await settingsUtils.getSettings();
+
+  for (const segment of getTabSegments(tabs)) {
+    const filteredTabs = await getFilteredTabs(segment, settings);
+    if (!filteredTabs.length) continue;
+
+    const { tagId, groupId } = await tabListUtils.createTabs(filteredTabs, targetData);
+    await openAdminTab(settings, { tagId, groupId });
+    // 发送后始终关闭，否则下次点击仍会发送同一段
+    await browser.tabs.remove(filteredTabs.map(t => t.id as number));
+    return;
+  }
+}
+// 每次调用发送一段；连续点击图标时依次执行，避免同一段重复保存
+let sendNextTabsQueue: Promise<void> = Promise.resolve();
+function sendNextTabs(targetData: SendTargetProps = {}) {
+  const task = sendNextTabsQueue.then(() => sendFirstSegment(targetData));
+  sendNextTabsQueue = task.catch(() => {});
+  return task;
+}
+
 // 打开页面后等待加载完成才能执行discard
 export async function waitToDiscard(tab: Tabs.Tab) {
   if (!tab.id || tab.discarded) return;
@@ -1084,6 +1122,7 @@ export default {
   sendOtherTabs,
   sendLeftTabs,
   sendRightTabs,
+  sendNextTabs,
   openNewTab,
   createNewWindowForOpen,
   removeNewWindowBlankTabs,

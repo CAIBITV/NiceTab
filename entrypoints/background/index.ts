@@ -18,7 +18,7 @@ import {
   defaultThemeColorName,
   ENUM_SETTINGS_PROPS,
   POPUP_MODULE_NAMES,
-  ENUM_ACTION_NAME,
+  ENUM_ACTION_NAME_ICON,
   BROWSER_ACTION_API_NAME,
 } from '~/entrypoints/common/constants';
 import type { RuntimeMessageEventProps } from '~/entrypoints/types';
@@ -88,7 +88,7 @@ export default defineBackground(() => {
     const settings = await settingsUtils.getSettings();
     const modules = settings[POPUP_MODULE_DISPLAYS] || POPUP_MODULE_NAMES;
     if (!modules.length) {
-      strategyHandler(ENUM_ACTION_NAME.SEND_ALL_TABS);
+      strategyHandler(ENUM_ACTION_NAME_ICON.SEND_NEXT_TABS);
     }
   });
 

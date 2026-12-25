@@ -98,7 +98,7 @@ const enUS: Record<LocaleKey, string> = {
   'settings.contextMenuConfig': 'Configure ContextMenu items:',
   'settings.contextMenuConfig.tooltip': 'Select which ContextMenu items to display and drag to reorder. The first 5 menu items will be displayed prominently; the others will be collapsed into the "More" menu.',
   'settings.popupModuleDisplays': 'Choose the modules to be displayed in the "Popup Panel"',
-  'settings.popupModuleDisplays.tooltip': 'If any panel module is selected, the Popup Panel will display when clicking the extension icon. Otherwise, the "Send All Tabs" action will be triggered directly.',
+  'settings.popupModuleDisplays.tooltip': 'If any panel module is selected, the Popup Panel will display when clicking the extension icon. Otherwise, each click sends and closes the next batch in tab strip order (a run of ungrouped tabs, or one tab group).',
   'settings.autoExpandHomeTree': 'Automatically expand the tree list on Home Page?',
   'settings.newTabDisplay': 'Newtab Display:',
   'settings.newTabDisplay.tooltip': `Customize the newtab page. Set to "Default" will revert to the browser's native newtab page.`,

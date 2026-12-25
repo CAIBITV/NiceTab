@@ -15,6 +15,7 @@ const ruRU: Record<LocaleKey, string> = {
   'common.sendOtherTabs': 'Отправить другие вкладки',
   'common.sendLeftTabs': 'Отправить вкладки слева',
   'common.sendRightTabs': 'Отправить вкладки справа',
+  'common.sendNextTabs': 'Отправить следующие вкладки',
   'common.sendPinnedTabs': 'Отправить закреплённые вкладки',
   'common.openAdminTab': 'Открыть панель NiceTab',
   'common.hibernateTabs': 'Усыпить другие вкладки',

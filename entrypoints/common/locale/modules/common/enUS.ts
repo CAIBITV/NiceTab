@@ -15,6 +15,7 @@ const enUS: Record<LocaleKey, string> = {
   'common.sendOtherTabs': 'Send Other Tabs',
   'common.sendLeftTabs': 'Send Left Tabs',
   'common.sendRightTabs': 'Send Right Tabs',
+  'common.sendNextTabs': 'Send Next Tabs',
   'common.sendPinnedTabs': 'Send Pinned Tabs',
   'common.openAdminTab': 'Open NiceTab Admin Page',
   'common.hibernateTabs': 'Hibernate Other Tabs',

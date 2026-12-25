@@ -86,7 +86,7 @@ const zhTW: Record<LocaleKey, string> = {
   "settings.contextMenuConfig": "右鍵菜單設定：",
   "settings.contextMenuConfig.tooltip": "選擇要顯示的右鍵菜單項，可拖拽排序。選中的前5項在外層顯示，剩下的折叠到“更多”菜單組中。",
   "settings.popupModuleDisplays": "Popup面板模組顯示設定：",
-  "settings.popupModuleDisplays.tooltip": "只要選擇了任意面板模組，則點擊擴充功能圖示時將顯示 Popup 面板，否則將直接傳送全部分頁。",
+  "settings.popupModuleDisplays.tooltip": "只要選擇了任意面板模組，則點擊擴充功能圖示時將顯示 Popup 面板；否則每點擊一次圖示，將按分頁列順序傳送並關閉一段分頁（連續的一般分頁為一段，一個分頁群組為一段）。",
   "settings.autoExpandHomeTree": "進入列表頁時-是否自動展開全部節點：",
   "settings.newTabDisplay": "新分頁顯示方式：",
   'settings.newTabDisplay.tooltip': '該配置項可以客製化新分頁，選擇“預設”選項可恢復為瀏覽器官方預設新分頁。',

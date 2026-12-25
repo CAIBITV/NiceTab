@@ -96,7 +96,7 @@ const zhCN = {
   'settings.contextMenuConfig': '右键菜单配置：',
   'settings.contextMenuConfig.tooltip': '选择要展示的右键菜单项，可拖拽排序。选中的前5项在外层展示，剩下的折叠到“更多”菜单组中。',
   'settings.popupModuleDisplays': 'Popup面板模块展示设置：',
-  'settings.popupModuleDisplays.tooltip': '只要选择了任意面板模块，则点击扩展图标时将展示 Popup 面板，否则将直接发送所有标签页。',
+  'settings.popupModuleDisplays.tooltip': '只要选择了任意面板模块，则点击扩展图标时将展示 Popup 面板；否则每点击一次图标，将按标签栏顺序发送并关闭一段标签页（连续的普通标签页为一段，一个标签组为一段）。',
   'settings.autoExpandHomeTree': '进入列表页时-是否自动展开全部节点：',
   'settings.newTabDisplay': '新标签页显示方式：',
   'settings.newTabDisplay.tooltip': '该配置项可以定制化新标签页，选择“默认”选项可恢复为浏览器官方默认新标签页。',

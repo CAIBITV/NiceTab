@@ -84,7 +84,7 @@ Left-click the extension icon to open the `Popup Panel`. It includes the followi
 
 **Notes**:
 - v2.8.4: Added compact mode toggle button.
-- By default, left-clicking the extension icon opens the `Popup Panel`. You can configure it in [Management Dashboard - Preferences](#management-dashboard---preferences) to send all tabs directly (OneTab-style).
+- By default, left-clicking the extension icon opens the `Popup Panel`. You can configure it in [Management Dashboard - Preferences](#management-dashboard---preferences) so that each click sends and closes the next batch in tab strip order (a run of ungrouped tabs, or one tab group).
 - Hibernation reduces memory usage without closing tabs. When switching to a hibernated tab, it will be reactivated.
 
 ### Management Dashboard
@@ -288,7 +288,7 @@ The configuration items of this module are mainly related to interface display; 
 | Display the number of open tabs on the extension icon? | The extension icon supports displaying the number of currently opened tabs, which is displayed by default | Yes | ★★ |
 | Display ContextMenu on your webpage? | By default, the ContextMenu is displayed in two places: the extension icon and the right-click menu on webpages. If you have installed many browser extensions, the right-click menu on webpages will showcase numerous extension menus, which can be overwhelming. You can choose not to display the ContextMenu on webpages | Yes | ★★ |
 | Configure ContextMenu items | The right-click menu supports customization, **drag-and-drop sorting**. Select the right-click menu items to be displayed. The first 5 selected items are displayed at the outer level, the rest are collapsed into the "More" menu group. | All items | ★★★★★ |
-| Choose the modules to be displayed in the "Popup Panel" | The modules in the Popup Panel support free configuration, you can check the modules you want to display. <br/>**Important**: If no modules are checked, left-clicking the extension icon will directly send all tabs to the NiceTab list without opening the Popup Panel. You can use this feature to flexibly set interaction behavior. | All modules | ★★★★★ |
+| Choose the modules to be displayed in the "Popup Panel" | The modules in the Popup Panel support free configuration, you can check the modules you want to display. <br/>**Important**: If no modules are checked, each left-click on the extension icon sends and closes the next batch in tab strip order (a run of ungrouped tabs, or one tab group) without opening the Popup Panel. You can use this feature to flexibly set interaction behavior. | All modules | ★★★★★ |
 | Automatically expand the tree list on Home Page? | When entering the list page, whether to automatically expand categories and tab groups in the tree list. | No | ★★ |
 | ~~Width of the page content area~~ | ~~`(Deprecated)`The width display mode of the main content area in the management dashboard; "Fixed" mode by default (approximately 1200 pixels, centered displayed). When set to "Responsive", will adapts to the width of the webpage, effect similar to left-aligned display.~~ | Fixed width | ★★ |
 | ~~Show a tooltip when hovering over a tab?~~ | ~~`(Deprecated)`This configuration item temporarily retains historical interaction; not recommended to enable tooltip display.~~ | No | ★ |

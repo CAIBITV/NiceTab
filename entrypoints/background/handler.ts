@@ -33,7 +33,9 @@ export async function initPopup() {
     console.log('配置了popup模块, 点击图标显示popup面板');
     browser[BROWSER_ACTION_API_NAME].setPopup({ popup: 'popup.html' });
   } else {
-    console.log('没有配置popup模块, 点击图标不显示popup面板， 直接发送所有标签页');
+    console.log(
+      '没有配置popup模块, 点击图标不显示popup面板， 按标签栏顺序每次发送一段标签页',
+    );
     browser[BROWSER_ACTION_API_NAME].setPopup({ popup: '' });
   }
 }

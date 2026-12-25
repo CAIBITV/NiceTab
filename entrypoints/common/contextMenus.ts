@@ -4,6 +4,7 @@ import {
   MANIFEST_VERSION,
   ENUM_ACTION_NAME,
   ENUM_ACTION_NAME_FF,
+  ENUM_ACTION_NAME_ICON,
   ENUM_SETTINGS_PROPS,
   TAB_EVENTS,
   defaultLanguage,
@@ -401,6 +402,9 @@ export async function actionHandler(
       break;
     case ENUM_ACTION_NAME.SEND_RIGHT_TABS:
       await tabUtils.sendRightTabs(targetData, tab);
+      break;
+    case ENUM_ACTION_NAME_ICON.SEND_NEXT_TABS:
+      await tabUtils.sendNextTabs(targetData);
       break;
     case ENUM_ACTION_NAME.OPEN_ADMIN_TAB:
       await tabUtils.openAdminRoutePage({ path: '/home' });

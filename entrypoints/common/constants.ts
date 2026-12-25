@@ -200,6 +200,11 @@ export enum ENUM_ACTION_NAME_FF {
   HIBERNATE_TABS = 'action:ff-tab:hibernateTabs', // 休眠其他标签页(firefox标签页)
 }
 
+// action 名称枚举 (点击扩展图标)，不参与右键菜单和快捷键配置
+export enum ENUM_ACTION_NAME_ICON {
+  SEND_NEXT_TABS = 'action:sendNextTabs', // 按标签栏顺序，每次发送一段标签页
+}
+
 // 右键菜单配置列表-默认
 export const defaultContextmenuConfigList = Object.values(ENUM_ACTION_NAME).map(name => {
   return { menuId: name, display: true };

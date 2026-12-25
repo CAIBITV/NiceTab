@@ -15,6 +15,7 @@ const zhTW: Record<LocaleKey, string> = {
   "common.sendOtherTabs": "傳送其他分頁",
   "common.sendLeftTabs": "傳送左側分頁",
   "common.sendRightTabs": "傳送右側分頁",
+  "common.sendNextTabs": "依序傳送分頁",
   "common.sendPinnedTabs": "傳送釘選分頁",
   "common.openAdminTab": "開啟NiceTab管理後台",
   "common.hibernateTabs": "休眠其他分頁",

@@ -13,6 +13,7 @@ const zhCN = {
   'common.sendOtherTabs': '发送其他标签页',
   'common.sendLeftTabs': '发送左侧标签页',
   'common.sendRightTabs': '发送右侧标签页',
+  'common.sendNextTabs': '依次发送标签页',
   'common.sendPinnedTabs': '发送固定标签页',
   'common.openAdminTab': '打开NiceTab管理后台',
   'common.hibernateTabs': '休眠其他标签页',

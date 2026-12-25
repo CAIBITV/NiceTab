@@ -424,7 +424,7 @@ export default function App() {
             </>
           ) : (
             <>
-              {/* 该模块不会渲染，目前未配置模块时，单击扩展图标会直接发送所有标签页，不会打开popup面板 */}
+              {/* 该模块不会渲染，目前未配置模块时，单击扩展图标会按标签栏顺序每次发送一段标签页，不会打开popup面板 */}
               {!modules.length && (
                 <div className="block quick-actions">
                   <span
