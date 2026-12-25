@@ -21,8 +21,6 @@ const ruRU: Record<LocaleKey, string> = {
   'home.stagingArea': 'Буфер',
   'home.rootLevel': 'Верхний уровень (без категории)',
   'home.icon.change': 'Изменить значок',
-  'home.icon.emoji': 'Эмодзи',
-  'home.icon.placeholder': 'Любой эмодзи или символ',
   'home.tabGroupList': 'Список групп',
   'home.expand': 'Развернуть: {name}',
   'home.collapse': 'Свернуть: {name}',

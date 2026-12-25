@@ -21,8 +21,6 @@ const enUS: Record<LocaleKey, string> = {
   'home.stagingArea': 'Staging Area',
   'home.rootLevel': 'Top Level (Uncategorized)',
   'home.icon.change': 'Change Icon',
-  'home.icon.emoji': 'Emoji',
-  'home.icon.placeholder': 'Any emoji or character',
   'home.tabGroupList': 'Tab Group List',
   'home.expand': 'Expand the {name}',
   'home.collapse': 'Collapse the {name}',

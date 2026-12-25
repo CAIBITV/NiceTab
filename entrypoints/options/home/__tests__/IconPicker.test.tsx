@@ -6,7 +6,6 @@ import { TabGroupIcon } from '~/entrypoints/common/components/TagIcons';
 import commonMessages from '~/entrypoints/common/locale/modules/common/enUS';
 import homeMessages from '~/entrypoints/common/locale/modules/home/enUS';
 import IconPicker from '../components/IconPicker';
-import { getFirstGrapheme } from '../utils';
 
 afterEach(cleanup);
 
@@ -52,23 +51,9 @@ it('图标库键名渲染为线条图标，未知键名使用默认图标', () =
   expect(container.textContent).toBe('');
 });
 
-it('选择表情，不触发所在节点的点击', async () => {
-  const { onChange, onParentClick } = mount({ icon: '🔥' });
-  fireEvent.click(await screen.findByRole('button', { name: '📚' }));
-  expect(onChange).toHaveBeenCalledWith('📚');
-  expect(onParentClick).not.toHaveBeenCalled();
-});
-
-it('输入自定义图标时只取首个字符，空白不提交', async () => {
-  const { onChange } = mount({ icon: '🔥' });
-  const input = await screen.findByPlaceholderText('Any emoji or character');
-  fireEvent.change(input, { target: { value: '  ' } });
-  fireEvent.keyDown(input, { key: 'Enter', keyCode: 13 });
-  fireEvent.keyUp(input, { key: 'Enter', keyCode: 13 });
-  expect(onChange).not.toHaveBeenCalled();
-  fireEvent.change(input, { target: { value: '👨‍👩‍👧工作' } });
-  fireEvent.keyDown(input, { key: 'Enter', keyCode: 13 });
-  expect(onChange).toHaveBeenCalledWith('👨‍👩‍👧');
+it('之前设置的表情图标照常显示', () => {
+  const { container } = render(<TabGroupIcon icon="🔥" />);
+  expect(container.textContent).toBe('🔥');
 });
 
 it('恢复默认图标', async () => {
@@ -80,10 +65,4 @@ it('恢复默认图标', async () => {
 it('锁定时不能打开选择面板', () => {
   mount({ disabled: true });
   expect(screen.queryByRole('button', { name: 'book' })).toBeNull();
-});
-
-it('首个字符按可见字符截取', () => {
-  expect(getFirstGrapheme(' 工作')).toBe('工');
-  expect(getFirstGrapheme('🏷️x')).toBe('🏷️');
-  expect(getFirstGrapheme('   ')).toBe('');
 });

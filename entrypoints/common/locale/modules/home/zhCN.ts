@@ -18,8 +18,6 @@ const zhCN = {
   'home.stagingArea': '中转站',
   'home.rootLevel': '一级（未分类）',
   'home.icon.change': '修改图标',
-  'home.icon.emoji': '表情',
-  'home.icon.placeholder': '输入任意表情或一个字',
   'home.tabGroupList': '标签组列表',
   'home.expand': '展开{name}',
   'home.collapse': '折叠{name}',

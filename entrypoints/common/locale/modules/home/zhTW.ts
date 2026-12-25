@@ -21,8 +21,6 @@ const zhTW: Record<LocaleKey, string> = {
   "home.stagingArea": "中繼站",
   "home.rootLevel": "一級（未分類）",
   "home.icon.change": "修改圖示",
-  "home.icon.emoji": "表情",
-  "home.icon.placeholder": "輸入任意表情或一個字",
   "home.tabGroupList": "標籤組列表",
   "home.expand": "展開{name}",
   "home.collapse": "折叠{name}",

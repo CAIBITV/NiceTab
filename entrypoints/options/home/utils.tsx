@@ -123,14 +123,6 @@ export function resolveTreeDrop(
   };
 }
 
-// 取首个可见字符，由多个码点组成的表情视为一个字符
-export function getFirstGrapheme(text: string): string {
-  const value = text.trim();
-  if (!Intl.Segmenter) return Array.from(value)[0] || '';
-  const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
-  return [...segmenter.segment(value)][0]?.segment || '';
-}
-
 // 默认选中的分类：一级没有标签组时，跳过界面上不可见的一级容器
 export const getDefaultTag = (treeData: TreeDataNodeTag[]) =>
   treeData.find(tag => !tag.originData.isRoot || tag.children?.length) || treeData[0];

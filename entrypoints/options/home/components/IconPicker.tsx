@@ -1,20 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Button, Input, Popover, Segmented } from 'antd';
+import { Button, Popover } from 'antd';
 import styled from 'styled-components';
 
-import { ICON_LIBRARY, isLibraryIcon } from '~/entrypoints/common/components/iconLibrary';
+import { ICON_LIBRARY } from '~/entrypoints/common/components/iconLibrary';
 import { useIntlUtls } from '~/entrypoints/common/hooks/global';
 import type { StyledThemeProps } from '~/entrypoints/types';
 
-import { getFirstGrapheme } from '../utils';
-
 const POPOVER_CLASS = 'icon-picker-popover';
-const EMOJI_OPTIONS = [
-  ...['📁', '📌', '⭐', '🔥', '💡', '✅', '⏰', '📅', '🔖', '🏷️'],
-  ...['💼', '📊', '📝', '📚', '🎓', '🔍', '📧', '💬', '👥', '🏠'],
-  ...['💻', '⚙️', '🛠️', '🧪', '🐞', '🤖', '🌐', '☁️', '📦', '🗄️'],
-  ...['🎨', '🎬', '🎵', '🎮', '📷', '🛒', '💰', '✈️', '🍔', '❤️'],
-];
 
 const StyledWrapper = styled.span`
   display: inline-flex;
@@ -76,9 +68,6 @@ const StyledPanel = styled.div<{ theme: StyledThemeProps }>`
       background: ${props => props.theme.colorFillSecondary || 'rgba(0, 0, 0, 0.06)'};
     }
   }
-  .icon-custom {
-    margin-top: 8px;
-  }
 `;
 
 interface IconPickerProps {
@@ -97,7 +86,6 @@ export default function IconPicker({
 }: IconPickerProps) {
   const { $fmt } = useIntlUtls();
   const [open, setOpen] = useState(false);
-  const [showEmoji, setShowEmoji] = useState(false);
   const stopPropagation = (e: React.SyntheticEvent) => e.stopPropagation();
 
   // 在面板内滚动时不带动页面；在面板外滚动时关闭，避免面板跟随页面重新定位而抖动
@@ -115,29 +103,10 @@ export default function IconPicker({
     return () => window.removeEventListener('wheel', onWheel, { capture: true });
   }, [open]);
 
-  const handleOpenChange = (value: boolean) => {
-    if (value && !disabled) setShowEmoji(!!icon && !isLibraryIcon(icon));
-    setOpen(value && !disabled);
-  };
-
   const handleChange = (value?: string) => {
     setOpen(false);
     if (value !== icon) onChange(value);
   };
-
-  const renderOption = (value: string, name: string, content: React.ReactNode) => (
-    <button
-      key={value}
-      type="button"
-      className="icon-option"
-      title={name}
-      aria-label={name}
-      aria-pressed={value === icon}
-      onClick={() => handleChange(value)}
-    >
-      {content}
-    </button>
-  );
 
   return (
     // 面板通过 Portal 渲染，阻止事件冒泡到树节点触发选中或右键菜单
@@ -151,43 +120,30 @@ export default function IconPicker({
         destroyTooltipOnHide
         overlayClassName={POPOVER_CLASS}
         open={open}
-        onOpenChange={handleOpenChange}
+        onOpenChange={value => setOpen(value && !disabled)}
         content={
           <StyledPanel>
             <div className="icon-header">
-              <Segmented
-                size="small"
-                value={showEmoji ? 'emoji' : 'icon'}
-                options={[
-                  { label: $fmt('common.icon'), value: 'icon' },
-                  { label: $fmt('home.icon.emoji'), value: 'emoji' },
-                ]}
-                onChange={value => setShowEmoji(value === 'emoji')}
-              />
+              <span>{$fmt('home.icon.change')}</span>
               <Button size="small" disabled={!icon} onClick={() => handleChange()}>
                 {$fmt('common.default')}
               </Button>
             </div>
             <div className="icon-options">
-              {showEmoji
-                ? EMOJI_OPTIONS.map(option => renderOption(option, option, option))
-                : Object.entries(ICON_LIBRARY).map(([key, Icon]) =>
-                    renderOption(key, key.slice(3), <Icon />),
-                  )}
+              {Object.entries(ICON_LIBRARY).map(([key, Icon]) => (
+                <button
+                  key={key}
+                  type="button"
+                  className="icon-option"
+                  title={key.slice(3)}
+                  aria-label={key.slice(3)}
+                  aria-pressed={key === icon}
+                  onClick={() => handleChange(key)}
+                >
+                  <Icon />
+                </button>
+              ))}
             </div>
-            {showEmoji && (
-              <div className="icon-custom">
-                <Input.Search
-                  size="small"
-                  placeholder={$fmt('home.icon.placeholder')}
-                  enterButton={$fmt('common.confirm')}
-                  onSearch={value => {
-                    const newIcon = getFirstGrapheme(value);
-                    if (newIcon) handleChange(newIcon);
-                  }}
-                />
-              </div>
-            )}
           </StyledPanel>
         }
       >

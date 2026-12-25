@@ -10,7 +10,7 @@ export interface TabItem {
 export interface GroupItem {
   groupId: string;
   groupName: string;
-  icon?: string; // 自定义图标（图标库键名、表情或单个字符）
+  icon?: string; // 自定义图标（图标库键名；早期数据可能是表情或单个字符）
   createTime: string;
   tabList: TabItem[];
   isLocked?: boolean;
@@ -23,7 +23,7 @@ export type TabMoveSource = Pick<TabItem, 'tabId'> & Pick<GroupItem, 'groupId'>;
 export interface TagItem {
   tagId: string;
   tagName: string;
-  icon?: string; // 自定义图标（图标库键名、表情或单个字符）
+  icon?: string; // 自定义图标（图标库键名；早期数据可能是表情或单个字符）
   createTime: string;
   groupList: GroupItem[];
   static?: boolean; // 固定在首位的分类。没有 isRoot 标记时是旧版中转站，读取时会转为普通分类

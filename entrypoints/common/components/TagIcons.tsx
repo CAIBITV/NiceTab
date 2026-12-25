@@ -9,7 +9,7 @@ import {
 import { ICON_LIBRARY, isLibraryIcon } from './iconLibrary';
 
 type IconProps = Pick<ComponentProps<typeof LockOutlined>, 'aria-hidden' | 'style'> & {
-  icon?: string; // 自定义图标：图标库键名、表情或单个字符
+  icon?: string; // 自定义图标：图标库键名；早期数据可能是表情或单个字符
   isLocked?: boolean;
 };
 

@@ -129,7 +129,7 @@ The List page uses a `Category > Tab Group > Tab` hierarchical structure for tab
 
 The left Directory Tree functions like a file explorer, managing Categories (first level) and Tab Groups (second level). It supports search, expand/collapse, drag-and-drop reordering, locking, and cross-category moving.
 - **Top-level tab groups**: Sent tabs are saved at the top level by default. They are shown at the top of the list and do not belong to any category. You can drag or move them into any category, or drag a group into the gap between categories to move it back to the top level. The former Staging Area is now a regular category that can be renamed, reordered, locked and deleted.
-- **Custom icons**: Click the icon in front of a category or tab group name to pick a line icon or an emoji, enter any emoji or character, or restore the default icon. Locked items cannot be changed.
+- **Custom icons**: Click the icon in front of a category or tab group name to pick a line icon or restore the default icon. Locked items cannot be changed.
 - You can create, expand, collapse, and delete categories. Lock a category to protect it from accidental deletion or moves.
 - The categories support creating tab groups, one-click moving of tab groups from a category to other categories.
 - You can rename and delete categories and tab groups. Drag a tab group to move it to another category.
