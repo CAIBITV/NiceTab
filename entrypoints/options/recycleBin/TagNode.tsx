@@ -78,7 +78,14 @@ export default function TagNode({
   return (
     <StyledTagNode>
       <TagIcon isLocked={tag.isLocked} style={{ fontSize: '16px' }} />
-      <div className="tag-name">{getTagDisplayName(tag, $fmt('home.stagingArea'))}</div>
+      <div className="tag-name">
+        {/* ID 为 0 的记录（含旧版中转站）会还原到一级 */}
+        {getTagDisplayName(
+          { ...tag, isRoot: tag.tagId === '0' },
+          $fmt('home.stagingArea'),
+          $fmt('home.rootLevel'),
+        )}
+      </div>
       <Flex align="center">
         <span className="count" style={{ color: ENUM_COLORS.volcano }}>
           {$fmt({

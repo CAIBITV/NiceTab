@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react';
 import {
   LockOutlined,
   ProductOutlined,
-  PushpinOutlined,
   StarOutlined,
   TagOutlined,
 } from '@ant-design/icons';
@@ -11,12 +10,7 @@ type IconProps = Pick<ComponentProps<typeof LockOutlined>, 'aria-hidden' | 'styl
   isLocked?: boolean;
 };
 
-export function TagIcon({
-  isStatic,
-  isLocked,
-  ...props
-}: IconProps & { isStatic?: boolean }) {
-  if (isStatic) return <PushpinOutlined {...props} />;
+export function TagIcon({ isLocked, ...props }: IconProps) {
   return isLocked ? <LockOutlined {...props} /> : <TagOutlined {...props} />;
 }
 

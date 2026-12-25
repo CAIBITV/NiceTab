@@ -20,7 +20,14 @@ afterEach(cleanup);
 it('发送到目录分别显示分类和标签组的锁，仍可选择锁定的目标', async () => {
   const createTime = '2024-01-01';
   vi.mocked(tabListUtils.getTagList).mockResolvedValue([
-    { tagId: '0', tagName: 'Staging Area', createTime, static: true, groupList: [] },
+    {
+      tagId: '0',
+      tagName: 'Staging Area',
+      createTime,
+      static: true,
+      isRoot: true,
+      groupList: [],
+    },
     {
       tagId: 'category',
       tagName: 'Category',

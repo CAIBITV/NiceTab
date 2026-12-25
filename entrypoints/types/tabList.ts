@@ -24,7 +24,8 @@ export interface TagItem {
   tagName: string;
   createTime: string;
   groupList: GroupItem[];
-  static?: boolean; // static 为true 时，表示是中转站
+  static?: boolean; // 固定在首位的分类。没有 isRoot 标记时是旧版中转站，读取时会转为普通分类
+  isRoot?: boolean; // 一级标签组的容器，不作为分类展示，其中的标签组直接显示在目录树一级
   isLocked?: boolean;
   isStarred?: boolean;
 }

@@ -264,6 +264,12 @@ describe('getTagDisplayName', () => {
 
   it('缺少多语言文案时回退到默认名称', () => {
     expect(getTagDisplayName({ static: true })).toBe(STAGING_AREA_DEFAULT_NAME);
+    expect(getTagDisplayName({ isRoot: true, tagName: 'x' }, '中转站', '一级')).toBe(
+      '一级',
+    );
+    expect(getTagDisplayName({ tagName: STAGING_AREA_DEFAULT_NAME }, '中转站')).toBe(
+      '中转站',
+    );
     expect(getTagDisplayName(undefined)).toBe('');
   });
 });

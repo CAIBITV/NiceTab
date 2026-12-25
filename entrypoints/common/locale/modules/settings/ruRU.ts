@@ -31,7 +31,7 @@ const ruRU: Record<LocaleKey, string> = {
   'settings.showSendTargetModal':
     'Показывать окно выбора папки при отправке вкладок?',
   'settings.showSendTargetModal.tooltip':
-    'Если выбрано «Нет», вкладки сразу отправляются в буфер. На некоторых страницах окно выбора может не появиться даже при «Да».',
+    'Если выбрано «Нет», вкладки сразу сохраняются как группы верхнего уровня. На некоторых страницах окно выбора может не появиться даже при «Да».',
   'settings.allowSendPinnedTabs':
     'Отправлять закреплённые вкладки в NiceTab?',
   'settings.allowSendPinnedTabs.yes': 'Разрешить',
@@ -57,7 +57,7 @@ const ruRU: Record<LocaleKey, string> = {
   'settings.createNewGroupOnSendSingleTab':
     'Создавать новую группу при отправке одной вкладки?',
   'settings.createNewGroupOnSendSingleTab.tooltip':
-    'Если выбрано «Нет», вкладка будет отправлена в первую незакреплённую и незаблокированную группу в буфере.',
+    'Если выбрано «Нет», вкладка будет отправлена в первую незакреплённую и незаблокированную группу верхнего уровня.',
   'settings.allowDuplicateTabs':
     'Сохранять дубликаты вкладок при отправке?',
   'settings.allowDuplicateTabs.yes': 'Сохранять',
@@ -67,7 +67,7 @@ const ruRU: Record<LocaleKey, string> = {
     'Сохранять дубликаты групп при отправке?',
   'settings.allowDuplicateGroups.yes': 'Сохранять',
   'settings.allowDuplicateGroups.no':
-    'Объединять дубликаты групп (отправляемые группы с группами в буфере)',
+    'Объединять дубликаты групп (отправляемые группы с одноимёнными группами верхнего уровня)',
 
   'settings.restoreInNewWindow': 'Открывать группу вкладок в новом окне?',
   'settings.deleteAfterRestore':

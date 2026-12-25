@@ -78,6 +78,7 @@ function prepareMockData(): TagItem[] {
     tagName: tag.tagName,
     createTime: tag.createTime,
     static: tag.static || false,
+    isRoot: tagIdx === 0,
     groupList: (tag.groupList || []).map((group: any, groupIdx: number) => ({
       groupId: `group-${tagIdx}-${groupIdx}`,
       groupName: group.groupName,
@@ -174,7 +175,7 @@ describe('treeData', () => {
       tabList: [{ tabId: groupId, url: `https://${groupId}.test` }],
     });
     await tabListUtils.setTagList([
-      tabListUtils.createStagingAreaTag(),
+      { ...tabListUtils.createStagingAreaTag(), groupList: [group('top')] },
       {
         tagId: 'source',
         tagName: 'Source',
@@ -236,7 +237,7 @@ describe('treeData', () => {
         ?.groupList.map(item => item.groupId),
     ).toEqual(['hidden', 'anchor', 'a', 'b', 'tail']);
     expect(result.current.selectedTagKey).toBe('0');
-    expect(result.current.selectedKeys).toEqual(['0']);
+    expect(result.current.selectedKeys).toEqual(['top']);
     expect(result.current.expandedKeys).toEqual(expandedKeys);
   });
 
@@ -282,7 +283,8 @@ describe('treeData', () => {
       // 验证统计数值与实际数据一致
       const { tagList, countInfo } = result.current;
       expect(countInfo).toBeDefined();
-      expect(countInfo!.tagCount).toBe(tagList.length);
+      // 一级容器不计入分类数
+      expect(countInfo!.tagCount).toBe(tagList.length - 1);
       const totalGroups = tagList.reduce((sum, t) => sum + (t.groupList?.length || 0), 0);
       expect(countInfo!.groupCount).toBe(totalGroups);
       const totalTabs = tagList.reduce(

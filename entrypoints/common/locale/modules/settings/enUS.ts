@@ -27,7 +27,7 @@ const enUS: Record<LocaleKey, string> = {
 
   /* 发送标签页配置 */
   'settings.showSendTargetModal': 'Show "Send To" modal when sending tabs?',
-  'settings.showSendTargetModal.tooltip': 'If "No" is selected, tabs will be sent to the Staging Area directly. The "Send To" modal may not display on some special pages even if "Yes" is selected.',
+  'settings.showSendTargetModal.tooltip': 'If "No" is selected, tabs will be saved as top-level tab groups directly. The "Send To" modal may not display on some special pages even if "Yes" is selected.',
   'settings.allowSendPinnedTabs': 'Send pinned tabs to NiceTab when sending tabs?',
   'settings.allowSendPinnedTabs.yes': 'Allowed',
   'settings.allowSendPinnedTabs.no': 'Not allowed (recommended)',
@@ -43,13 +43,13 @@ const enUS: Record<LocaleKey, string> = {
   'settings.actionAutoCloseFlags': 'Automatically close tabs when sending through selected actions.',
   'settings.actionAutoCloseFlags.tooltip': 'Effective when the setting "Automatically close tabs when sending tabs" is set to "Do not".',
   'settings.createNewGroupOnSendSingleTab': 'Create a new tab group when sending a single tab?',
-  'settings.createNewGroupOnSendSingleTab.tooltip': 'If "No" is selected, the tab will be automatically sent to the first unstarred/unlocked tab group in the Staging Area.',
+  'settings.createNewGroupOnSendSingleTab.tooltip': 'If "No" is selected, the tab will be automatically sent to the first unstarred/unlocked tab group at the top level.',
   'settings.allowDuplicateTabs': 'Retain duplicate tabs when sending tabs?',
   'settings.allowDuplicateTabs.yes': 'Retain',
   'settings.allowDuplicateTabs.no': 'Remove duplicate tabs (for the tabs being sent and when merging tab groups)',
   'settings.allowDuplicateGroups': 'Retain duplicate groups when sending tabs?',
   'settings.allowDuplicateGroups.yes': 'Retain',
-  'settings.allowDuplicateGroups.no': 'Merge duplicate groups (merge the groups being sent with those in the Staging Area)',
+  'settings.allowDuplicateGroups.no': 'Merge duplicate groups (merge the groups being sent with those of the same name at the top level)',
 
   /* 打开标签页配置 */
   'settings.restoreInNewWindow': 'Open tab group in a new window?',

@@ -66,7 +66,7 @@ function toSearchListItem(
   tab: TabItem,
 ): SearchListItemProps {
   return {
-    ...pick(tag, ['tagId', 'tagName', 'static']),
+    ...pick(tag, ['tagId', 'tagName', 'static', 'isRoot']),
     ...pick(group, ['groupId', 'groupName']),
     tagLocked: tag.isLocked,
     groupLocked: group.isLocked,
@@ -149,13 +149,21 @@ export function SearchListItem({
         <div className="item-content">
           <div
             className="tag-name"
-            title={option.tagName}
+            title={getTagDisplayName(
+              option,
+              $fmt('home.stagingArea'),
+              $fmt('home.rootLevel'),
+            )}
             // onClick={() => onAction?.('tag', option)}
           >
             <TagIcon isLocked={option.tagLocked} />
             {/* {option.tagName} */}
             <span className="text">
-              {getTagDisplayName(option, $fmt('home.stagingArea'))}
+              {getTagDisplayName(
+                option,
+                $fmt('home.stagingArea'),
+                $fmt('home.rootLevel'),
+              )}
             </span>
           </div>
           <div className="divider">{'>'}</div>

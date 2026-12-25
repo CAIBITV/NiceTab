@@ -5,7 +5,7 @@
 ## 标签层级与操作
 
 - 数据类型为 `TagItem → GroupItem → TabItem`，定义在 `entrypoints/types/tabList.ts`。持久化 ID 与浏览器运行时数字 ID 不可混用。
-- `tabListUtils.getTagList()` 维护中转站存在且排在首位；新增、移动、导入时保留 `static` 分类的特殊处理。
+- `tabListUtils.getTagList()` 维护一级标签组容器（`isRoot`）存在且排在首位，并把没有 `isRoot` 的旧版 `static` 中转站转为普通分类；目录树将容器中的标签组平铺在一级，拖拽位置由 `resolveTreeDrop()` 换算。
 - 分类锁定和标签组锁定可能共同影响操作。对照原调用链保留删除、移动、排序及恢复后移除的限制；不能只依赖某个按钮的 disabled 状态。
 - 同一分类内星标组位于非星标组之前；插入到星标区域时，按已有位置逻辑调整 `isStarred`，移动后同时检查顺序与标记。
 - 分别核对合并、复制、移动和排序如何处理 ID、同名分组、URL 去重、源数据和相对顺序。

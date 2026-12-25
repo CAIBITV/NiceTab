@@ -100,6 +100,7 @@ function makeTag(overrides: Partial<TagItem> = {}): TagItem {
     createTime: overrides.createTime || '2024-01-01 00:00:00',
     groupList: overrides.groupList || [],
     static: overrides.static,
+    isRoot: overrides.isRoot,
     isLocked: overrides.isLocked,
   };
 }
@@ -373,6 +374,7 @@ describe('TabListUtils', () => {
       createTime: '2024-01-01 00:00:00',
       groupList,
       static: true,
+      isRoot: true,
     };
   }
 
@@ -385,6 +387,7 @@ describe('TabListUtils', () => {
       expect(tag.tagId).toBe('0');
       expect(tag.tagName).toBe('Staging Area');
       expect(tag.static).toBe(true);
+      expect(tag.isRoot).toBe(true);
       expect(tag.groupList).toEqual([]);
     });
   });
@@ -4454,6 +4457,7 @@ describe('TabListUtils', () => {
         tagId: '0',
         tagName: 'Staging',
         static: true,
+        isRoot: true,
         createTime: '',
         groupList: [],
       };
@@ -4473,6 +4477,7 @@ describe('TabListUtils', () => {
         tagId: '0',
         tagName: 'Staging',
         static: true,
+        isRoot: true,
         createTime: '',
         groupList: [],
       };

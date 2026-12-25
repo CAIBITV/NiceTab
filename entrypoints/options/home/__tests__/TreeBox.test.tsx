@@ -242,3 +242,64 @@ it('勾选一个分类的旧同 ID 组时只提交这个节点', () => {
   act(() => tree.onCheck!([key], {} as Parameters<NonNullable<Tree['onCheck']>>[1]));
   expect(screen.getByLabelText('Selected groups').textContent).toBe('shared');
 });
+
+it('一级标签组与分类平铺展示，标签组拖到分类旁的空隙时移到一级', async () => {
+  const root: TagItem = {
+    tagId: '0',
+    tagName: 'Staging Area',
+    createTime: '2024-01-01',
+    static: true,
+    isRoot: true,
+    groupList: [group('top1'), group('top2')],
+  };
+  const handleDrop = mountTreeBox([root, ...tagList]);
+  const nodes = currentTree().treeData!;
+  expect(nodes.map(node => node.key)).toEqual([
+    'top1',
+    'top2',
+    'source',
+    'locked',
+    'target',
+  ]);
+
+  // 一级容器不可见，全选其中的标签组时不产生对应的勾选键
+  const onCheck = currentTree().onCheck!;
+  act(() => onCheck(['top1', 'top2'], {} as Parameters<typeof onCheck>[1]));
+  expect(currentTree().checkedKeys).toEqual(['top1', 'top2']);
+  act(() => onCheck([], {} as Parameters<typeof onCheck>[1]));
+
+  const dragNode = eventNode(nodes[2].children![1] as TreeDataNodeUnion, '0-2-1');
+  const { event } = startDrag(dragNode);
+  await act(async () => {
+    await currentTree().onDrop?.({
+      dragNode,
+      node: eventNode(nodes[4], '0-4'),
+      event,
+      dragNodesKeys: ['b'],
+      dropPosition: 5,
+      dropToGap: true,
+    });
+  });
+  expect(handleDrop).toHaveBeenCalledWith(
+    expect.objectContaining({
+      dragNode: expect.objectContaining({ key: 'b', pos: '0-1-1' }),
+      node: expect.objectContaining({ key: '0', type: 'tag', pos: '0-0' }),
+      dropPosition: 1,
+    }),
+    { selectedGroupIds: [] },
+  );
+});
+
+it('没有一级标签组和分类时显示空状态', () => {
+  mountTreeBox([
+    {
+      tagId: '0',
+      tagName: 'Staging Area',
+      createTime: '',
+      static: true,
+      isRoot: true,
+      groupList: [],
+    },
+  ]);
+  expect(captureTree).not.toHaveBeenCalled();
+});

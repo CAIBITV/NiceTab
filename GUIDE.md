@@ -128,7 +128,7 @@ The List page uses a `Category > Tab Group > Tab` hierarchical structure for tab
 ### Directory Tree
 
 The left Directory Tree functions like a file explorer, managing Categories (first level) and Tab Groups (second level). It supports search, expand/collapse, drag-and-drop reordering, locking, and cross-category moving.
-- **Staging Area**: A special category, fixed at the first position and cannot be deleted. Sent tabs are automatically added to the Staging Area. You can operate tab groups and tabs in the Staging Area as needed (edit, move, delete, etc.).
+- **Top-level tab groups**: Sent tabs are saved at the top level by default. They are shown at the top of the list and do not belong to any category. You can drag or move them into any category, or drag a group into the gap between categories to move it back to the top level. The former Staging Area is now a regular category that can be renamed, reordered, locked and deleted.
 - You can create, expand, collapse, and delete categories. Lock a category to protect it from accidental deletion or moves.
 - The categories support creating tab groups, one-click moving of tab groups from a category to other categories.
 - You can rename and delete categories and tab groups. Drag a tab group to move it to another category.
@@ -216,14 +216,14 @@ The configuration items of this module significantly affect the interactive beha
 
 | Item | Description | Default Value | Key Index |
 | --- | --- | --- | --- |
-| Show "Send To" modal when sending tabs? | When sending tabs, you can choose the directory (Category > Tab Group) to save. **If set to "No", tabs are sent to the tab group in the "Staging Area" category by default** | No | ★★★★★ |
+| Show "Send To" modal when sending tabs? | When sending tabs, you can choose the directory (Category > Tab Group) to save. **If set to "No", tabs are saved as top-level tab groups by default** | No | ★★★★★ |
 | Send pinned tabs to NiceTab when sending tabs? | Whether to send pinned tabs to NiceTab | No | ★ |
 | Exclude domains for sending tabs | Tabs from certain domains, e.g., blank pages, new tab, etc., that you don't want to send to the management dashboard. <br /> Regex example: `.*?\.vuejs\.org.*` <br /> Wildcard example: `*.vuejs.org*` | Blank page and new tab | ★★ |
 | Open NiceTab Admin Page when sending tabs? | After successfully sending tabs, whether to open the NiceTab Admin Page. I prefer opening the dashboard to confirm or proceed other operations. | Yes | ★★★ |
-| Create a new tab group when sending a single tab? | If set to "No", the tab will be automatically sent to the first unstarred/unlocked tab group in the Staging Area. | Yes | ★★★ |
+| Create a new tab group when sending a single tab? | If set to "No", the tab will be automatically sent to the first unstarred/unlocked tab group at the top level. | Yes | ★★★ |
 | Automatically close tabs when sending tabs? | After successfully sending tabs, whether to automatically close the sent tabs from the browser to save memory. If you want to keep tabs in the browser after sending, set to "No". | Yes | ★★★★ |
 | Automatically close tabs when sending through selected actions. | Effective when "Automatically close tabs when sending tabs?" is set to "No". When you want to auto-close for certain sending operations, use it. | Yes | ★★★★ |
-| Retain duplicate groups when sending tabs? | When sending tabs, whether the sent tab groups should be merged with the same name groups in the Staging Area. Default is retain. | Yes | ★★ |
+| Retain duplicate groups when sending tabs? | When sending tabs, whether the sent tab groups should be merged with the same name groups at the top level. Default is retain. | Yes | ★★ |
 | Retain duplicate tabs when sending tabs? | When sending tabs or merging tab groups, whether to merge tabs with same name. Default is retain. | Yes | ★★ |
 
 ### Opening Tabs

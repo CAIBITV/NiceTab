@@ -315,10 +315,11 @@ export default class TabListUtils {
     return requestTabListWrite(request, this);
   }
 
-  // 特殊的分类：中转站
+  // 一级标签组的容器。保留 static 和默认名称，旧版读取时仍会识别为中转站
   createStagingAreaTag(): TagItem {
     return {
       static: true,
+      isRoot: true,
       tagId: '0',
       tagName: STAGING_AREA_DEFAULT_NAME,
       createTime: newCreateTime(),
@@ -361,10 +362,30 @@ export default class TabListUtils {
         };
       });
     }
-    const index = list.findIndex(tag => tag.static);
-    if (index === 0) return list;
-    if (index < 0) return [this.createStagingAreaTag(), ...list];
-    return [list[index], ...list.slice(0, index), ...list.slice(index + 1)];
+    if (list[0]?.isRoot && !list.slice(1).some(tag => tag.isRoot || tag.static)) {
+      return list;
+    }
+
+    let root: TagItem | undefined;
+    const tags: TagItem[] = [];
+    for (const tag of list) {
+      if (tag.isRoot) {
+        root = root ? { ...root, groupList: [...root.groupList, ...tag.groupList] } : tag;
+      } else if (tag.static) {
+        // 旧版中转站转为普通分类；未使用过的空中转站不保留
+        const name = tag.tagName?.trim();
+        const isDefaultName = !name || name === STAGING_AREA_DEFAULT_NAME;
+        if (!tag.groupList.length && isDefaultName) continue;
+        tags.push({
+          ...omit(tag, ['static']),
+          tagId: tag.tagId === '0' ? getRandomId() : tag.tagId,
+          tagName: name || STAGING_AREA_DEFAULT_NAME,
+        } as TagItem);
+      } else {
+        tags.push(tag);
+      }
+    }
+    return [root ?? this.createStagingAreaTag(), ...tags];
   }
   private async readTagList() {
     const stored = (await storage.getItem<TagItem[]>(this.storageKey)) || [];
@@ -391,7 +412,8 @@ export default class TabListUtils {
       groupCount = 0,
       tabCount = 0;
     this.tagList.forEach(tag => {
-      tagCount += 1;
+      // 一级容器不是用户可见的分类
+      if (!tag.isRoot) tagCount += 1;
       tag?.groupList?.forEach(group => {
         groupCount += 1;
         group?.tabList?.forEach(tab => {
@@ -425,7 +447,7 @@ export default class TabListUtils {
   async addTag(tag?: TagItem) {
     const tagList = await this.getTagList();
     const newTag = Object.assign(this.getInitialTag(), tag || {});
-    // 第一个分类为中转站，其他分类都往后插入
+    // 首位是一级容器，其他分类都往后插入
     const insertIndex = tagList?.[0]?.static ? 1 : 0;
     tagList.splice(insertIndex, 0, newTag);
     await this.setTagList(tagList);
@@ -1994,13 +2016,15 @@ export default class TabListUtils {
 
   // 导入合并
   async mergeTags(source: TagItem[], target: TagItem[]) {
+    // 一级容器只与一级容器合并，避免和用户的同名分类混在一起
+    const getKey = (tag: TagItem) => (tag.isRoot ? '\0root' : tag.tagName);
     const targetMap = new Map<TagItem['tagName'], TagItem>();
     const newTagMap = new Map<TagItem['tagName'], TagItem>();
     const settings = await Store.settingsUtils.getSettings();
     const insertPosition = settings?.[GROUP_INSERT_POSITION] || 'top';
 
     for (let tag of target) {
-      let mapTag = targetMap.get(tag.tagName);
+      let mapTag = targetMap.get(getKey(tag));
       if (mapTag) {
         mapTag = {
           ...mapTag,
@@ -2011,14 +2035,14 @@ export default class TabListUtils {
             insertPosition,
           }),
         };
-        targetMap.set(tag.tagName, mapTag);
+        targetMap.set(getKey(tag), mapTag);
       } else {
-        targetMap.set(tag.tagName, tag);
+        targetMap.set(getKey(tag), tag);
       }
     }
 
     for (let tag of source) {
-      const mapTag = targetMap.get(tag.tagName);
+      const mapTag = targetMap.get(getKey(tag));
       if (mapTag) {
         mapTag.groupList = mergeGroupsAndTabs({
           targetList: mapTag.groupList,
@@ -2027,9 +2051,9 @@ export default class TabListUtils {
           insertPosition,
         });
 
-        targetMap.set(tag.tagName, mapTag);
+        targetMap.set(getKey(tag), mapTag);
       } else {
-        const newMapTag = newTagMap.get(tag.tagName);
+        const newMapTag = newTagMap.get(getKey(tag));
         if (newMapTag) {
           newMapTag.groupList = mergeGroupsAndTabs({
             targetList: newMapTag.groupList,
@@ -2038,9 +2062,9 @@ export default class TabListUtils {
             insertPosition,
           });
 
-          newTagMap.set(tag.tagName, newMapTag);
+          newTagMap.set(getKey(tag), newMapTag);
         } else {
-          newTagMap.set(tag.tagName, {
+          newTagMap.set(getKey(tag), {
             ...tag,
             groupList: mergeGroupsAndTabs({
               targetList: tag.groupList,
@@ -2077,12 +2101,12 @@ export default class TabListUtils {
     } else {
       // append mode
       let stagingAreaTag = this.createStagingAreaTag();
-      const stagingAreaIndex = tagList?.findIndex(tag => tag?.static);
+      const stagingAreaIndex = tagList?.findIndex(tag => tag?.isRoot);
       if (~stagingAreaIndex) {
         stagingAreaTag = tagList.splice(stagingAreaIndex, 1)?.[0] || stagingAreaTag;
       }
 
-      const stagingAreaInsertIndex = tags?.findIndex(tag => tag?.static);
+      const stagingAreaInsertIndex = tags?.findIndex(tag => tag?.isRoot);
 
       if (~stagingAreaInsertIndex) {
         const settings = await Store.settingsUtils.getSettings();

@@ -12,6 +12,8 @@ export type TreeDataNodeTabGroup = TreeDataNode & {
   icon?: React.ReactNode;
   originData: GroupItem;
   children?: Array<TreeDataNode & { originData?: TabItem }>;
+  mergeIndex?: number; // 组 ID 重复时，在完整分类中的位置
+  isLastRootGroup?: boolean; // 是否为目录树中最后一个一级标签组
 };
 export type TreeDataNodeTag = TreeDataNode & {
   type: 'tag';

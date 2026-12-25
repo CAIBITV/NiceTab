@@ -101,8 +101,9 @@ describe('extContentImporter.niceTab', () => {
     const allTabs = allGroups.flatMap(group => group.tabList);
 
     expect(result).toHaveLength(mockTabListJson.length);
-    // 中转站固定为 '0'，其余节点重新生成 ID
-    expect(result[0].tagId).toBe('0');
+    // '0' 只用于一级容器，旧版中转站和其余节点都重新生成 ID
+    expect(result[0].tagId).toBeTruthy();
+    expect(result[0].tagId).not.toBe('0');
     expect(result[1].tagId).toBeTruthy();
     expect(allGroups.every(group => !!group.groupId)).toBe(true);
     expect(allTabs.every(tab => !!tab.tabId)).toBe(true);

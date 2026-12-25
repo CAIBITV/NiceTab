@@ -23,7 +23,7 @@ export const getTreeData = (tagList: TagItem[]): TreeDataNodeTag[] => {
     title: tag.tagName,
     isLeaf: false,
     disableCheckbox: !tag.groupList?.length,
-    icon: <TagIcon isStatic={tag.static} isLocked={tag.isLocked} />,
+    icon: <TagIcon isLocked={tag.isLocked} />,
     originData: { ...tag, createTime: newCreateTime(tag.createTime) },
     children: tag?.groupList?.map(group => {
       return {
@@ -63,20 +63,63 @@ export const checkAllowDrop: TreeProps<TreeDataNodeUnion>['allowDrop'] = ({
   // dropPosition = 0 时表示，拖放到目标 node 的子集
   // dropPosition = 1 时表示，拖放到目标 node 的同级之后
   // dropPosition = -1 时表示，拖放到目标 node 的同级之前
-  if (
-    (dragNode.type === 'tag' && dragNode?.originData?.static) ||
-    (dropNode.type === 'tag' && dropNode?.originData?.static && dropPosition == -1)
-  ) {
-    // 中转站永远置顶，不允许其他分类排到它前面
-    return false;
-  }
-
   return (
     (dragNode.type === 'tabGroup' && dropNode.type === 'tabGroup') ||
     (dragNode.type === 'tag' && dropNode.type === 'tag' && dropPosition !== 0) ||
-    (dragNode.type === 'tabGroup' && dropNode.type === 'tag' && dropPosition >= 0)
+    // 分类的前后间隙属于一级，标签组放到间隙中时移到一级
+    (dragNode.type === 'tabGroup' && dropNode.type === 'tag') ||
+    // 分类排在一级标签组之后，拖到最后一个一级标签组下方时成为首个分类
+    (dragNode.type === 'tag' &&
+      dropNode.type === 'tabGroup' &&
+      !!dropNode.isLastRootGroup &&
+      dropPosition === 1)
   );
 };
+
+type TreeDropInfo = Parameters<NonNullable<TreeProps<TreeDataNodeUnion>['onDrop']>>[0];
+// 目录树把一级标签组和分类平铺展示，搜索时还会隐藏部分节点。
+// 写入存储前，将展示位置换算为完整 treeData（分类 > 标签组）中的位置。
+export function resolveTreeDrop(
+  treeData: TreeDataNodeTag[],
+  info: TreeDropInfo,
+): TreeDropInfo {
+  const { dragNode, node } = info;
+  const lastIndex = (pos: string) => Number(pos.split('-').at(-1));
+  const getIndexes = (target: TreeDataNodeUnion) => {
+    if (target.type === 'tag') return [treeData.findIndex(t => t.key === target.key)];
+    const tagIndex = treeData.findIndex(t => t.key === target.parentKey);
+    const groupIndex =
+      target.mergeIndex ??
+      treeData[tagIndex]?.children?.findIndex(g => g.key === target.originData.groupId) ??
+      -1;
+    return [tagIndex, groupIndex];
+  };
+  const getPos = (indexes: number[]) => ['0', ...indexes].join('-');
+
+  let target: TreeDataNodeUnion = node;
+  let position = info.dropPosition - lastIndex(node.pos);
+  const root = treeData.find(tag => tag.originData.isRoot);
+  if (
+    root &&
+    ((dragNode.type === 'tabGroup' && node.type === 'tag' && position !== 0) ||
+      (dragNode.type === 'tag' && node.type === 'tabGroup'))
+  ) {
+    target = root;
+    position = 1;
+  }
+
+  const targetIndexes = getIndexes(target);
+  return {
+    ...info,
+    dragNode: { ...dragNode, pos: getPos(getIndexes(dragNode)) },
+    node: { ...node, ...target, pos: getPos(targetIndexes) } as TreeDropInfo['node'],
+    dropPosition: targetIndexes[targetIndexes.length - 1] + position,
+  };
+}
+
+// 默认选中的分类：一级没有标签组时，跳过界面上不可见的一级容器
+export const getDefaultTag = (treeData: TreeDataNodeTag[]) =>
+  treeData.find(tag => !tag.originData.isRoot || tag.children?.length) || treeData[0];
 
 export function getMoveSource(moveData?: MoveDataProps) {
   const { tagId, groupId, sourceTagId, groupIds, tabs, selectedTabs } = moveData || {};
@@ -118,7 +161,11 @@ export const getCascaderData = async (
       <div className="cascader-label-custom cascader-label-tag">
         <TagIcon isLocked={tag.isLocked} />
         <span className="label-name">
-          {getTagDisplayName(tag, localeMessage?.['home.stagingArea'])}
+          {getTagDisplayName(
+            tag,
+            localeMessage?.['home.stagingArea'],
+            localeMessage?.['home.rootLevel'],
+          )}
         </span>
       </div>
     ),
@@ -161,7 +208,11 @@ export const getTotalCascaderData = async (
       <div className="cascader-label-custom cascader-label-tag">
         <TagIcon isLocked={tag.isLocked} />
         <span className="label-name">
-          {getTagDisplayName(tag, localeMessage?.['home.stagingArea'])}
+          {getTagDisplayName(
+            tag,
+            localeMessage?.['home.stagingArea'],
+            localeMessage?.['home.rootLevel'],
+          )}
         </span>
       </div>
     ),

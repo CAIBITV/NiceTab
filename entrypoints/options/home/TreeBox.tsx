@@ -29,7 +29,7 @@ import {
   MoveToActionModal,
   DedupActionModal,
 } from './TreeNodeActionModals';
-import { checkAllowDrop } from './utils';
+import { checkAllowDrop, resolveTreeDrop } from './utils';
 
 function TreeBox({ onAddTab }: { onAddTab?: (node: TreeDataNodeTabGroup) => void }) {
   const { $fmt } = useIntlUtls();
@@ -137,8 +137,9 @@ function TreeBox({ onAddTab }: { onAddTab?: (node: TreeDataNodeTabGroup) => void
     const locked = filterList.includes('isLocked');
     const starred = filterList.includes('isStarred');
     return treeData.flatMap(tag => {
-      const showAll =
-        !locked && !starred && (tag.title || '').toLowerCase().includes(value);
+      // 一级容器不展示，不能按它的名称匹配
+      const tagTitle = tag.originData.isRoot ? '' : tag.title || '';
+      const showAll = !locked && !starred && tagTitle.toLowerCase().includes(value);
       const groups: TreeDataNodeTabGroup[] = tag.children || [];
       const children = groups.flatMap((group, groupIndex) => {
         if (
@@ -163,6 +164,21 @@ function TreeBox({ onAddTab }: { onAddTab?: (node: TreeDataNodeTabGroup) => void
         : [];
     });
   }, [treeData, filterList, searchValue]);
+
+  // 目录树展示的节点：一级标签组与分类平铺在同一级
+  const displayTreeData = useMemo(
+    () =>
+      searchTreeData.flatMap<(typeof searchTreeData)[number] | TreeDataNodeTabGroup>(
+        tag =>
+          tag.originData.isRoot
+            ? tag.children.map((group, index) => ({
+                ...group,
+                isLastRootGroup: index === tag.children.length - 1,
+              }))
+            : [tag],
+      ),
+    [searchTreeData],
+  );
 
   const visibleGroups = useMemo(
     () => searchTreeData.flatMap(tag => tag.children || []),
@@ -194,6 +210,7 @@ function TreeBox({ onAddTab }: { onAddTab?: (node: TreeDataNodeTabGroup) => void
     );
     const tags = searchTreeData.filter(
       tag =>
+        !tag.originData.isRoot &&
         tag.children?.length &&
         tag.children.every(group => checkedGroupKeys.includes(group.treeKey)),
     );
@@ -225,14 +242,6 @@ function TreeBox({ onAddTab }: { onAddTab?: (node: TreeDataNodeTabGroup) => void
   const isNodeDraggable = useCallback(
     (node: TreeDataNode) => {
       const _node = node as TreeDataNodeUnion;
-      // 中转站分类不可拖拽
-      if (
-        _node.type === 'tag' &&
-        _node.originData?.static &&
-        _node.originData?.isLocked
-      ) {
-        return false;
-      }
       if (_node.type === 'tabGroup' && _node.parentData?.isLocked) {
         return false;
       }
@@ -259,10 +268,12 @@ function TreeBox({ onAddTab }: { onAddTab?: (node: TreeDataNodeTabGroup) => void
   const allowTreeDrop: NonNullable<TreeProps<TreeDataNodeUnion>['allowDrop']> =
     useCallback(info => {
       if (multiDragGroupIdsRef.current.length) {
-        const { dropNode } = info;
+        const { dropNode, dropPosition } = info;
         const targetTag =
           dropNode.type === 'tag' ? dropNode.originData : dropNode.parentData;
-        if (targetTag?.isLocked) return false;
+        // 分类的前后间隙属于一级，不受该分类锁定影响
+        const isRootGap = dropNode.type === 'tag' && dropPosition !== 0;
+        if (targetTag?.isLocked && !isRootGap) return false;
       }
       return checkAllowDrop?.(info) ?? false;
     }, []);
@@ -392,14 +403,14 @@ function TreeBox({ onAddTab }: { onAddTab?: (node: TreeDataNodeTabGroup) => void
           ? { ...info.dragNode, key: info.dragNode.originData.groupId }
           : info.dragNode;
       const processedIds = await handleTreeNodeDrop(
-        { ...info, node, dragNode },
+        resolveTreeDrop(treeData, { ...info, node, dragNode }),
         { selectedGroupIds },
       );
       if (processedIds?.length) {
         clearProcessed(processedIds);
       }
     },
-    [handleTreeDragEnd, handleTreeNodeDrop, clearProcessed],
+    [treeData, handleTreeDragEnd, handleTreeNodeDrop, clearProcessed],
   );
 
   const setTreeSearchValue = useCallback(
@@ -457,7 +468,7 @@ function TreeBox({ onAddTab }: { onAddTab?: (node: TreeDataNodeTabGroup) => void
       />
       <div ref={listRef} className="sidebar-tree-wrapper">
         <Spin spinning={loading} size="large">
-          {searchTreeData?.length > 0 ? (
+          {displayTreeData.length > 0 ? (
             <Tree<TreeDataNodeUnion>
               ref={treeRef}
               fieldNames={{ key: 'treeKey' }}
@@ -482,7 +493,7 @@ function TreeBox({ onAddTab }: { onAddTab?: (node: TreeDataNodeTabGroup) => void
               defaultExpandAll
               expandedKeys={expandedKeys}
               selectedKeys={selectedTreeKeys}
-              treeData={searchTreeData}
+              treeData={displayTreeData}
               titleRender={titleRender}
               onExpand={handleTreeExpand}
               onSelect={(keys, { node }) => {

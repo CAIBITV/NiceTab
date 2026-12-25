@@ -28,7 +28,7 @@ import {
   RenderTreeNodeActionProps,
   DndTabItemOnDropCallback,
 } from '../types';
-import { getTreeData } from '../utils';
+import { getDefaultTag, getTreeData } from '../utils';
 
 const {
   DELETE_AFTER_RESTORE,
@@ -177,7 +177,7 @@ export function useTreeData() {
       if (!tagKey) return;
       await tabListUtils.removeTag(tagKey);
       refreshTreeData(treeData => {
-        const tag0 = treeData?.[0];
+        const tag0 = getDefaultTag(treeData as TreeDataNodeTag[]);
         if (!tag0) return;
         if (currSelectedTagKey && currSelectedTagKey === tagKey) {
           handleSelect(treeData, [tag0?.key], { node: tag0 });
@@ -694,8 +694,10 @@ export function useTreeData() {
       tagId = selectedKeys.selectedTagKey || '';
       groupId = selectedKeys.selectedTabGroupKey || '';
     }
-    let tag =
-      treeData?.find(tag => tag.type === 'tag' && tag.key === tagId) || treeData?.[0];
+    let tag = treeData?.find(tag => tag.type === 'tag' && tag.key === tagId);
+    if (!tag || (tag.originData.isRoot && !tag.children?.length)) {
+      tag = getDefaultTag(treeData);
+    }
     let tabGroup = tag?.children?.find(g => g.key === groupId) || tag?.children?.[0];
 
     if (!tag) return;
@@ -749,13 +751,13 @@ export function useTreeData() {
         if (action === 'moveUp') {
           if (tagIndex === 0) return;
           const prevTagData = treeData[tagIndex - 1]?.originData as TagItem;
-          // 中转站始终在第一位
-          if (tagIndex === 1 && prevTagData.static) return;
+          // 一级容器始终在第一位
+          if (tagIndex === 1 && prevTagData.isRoot) return;
         } else if (action === 'moveDown') {
           if (tagIndex === treeData.length - 1) return;
           const firstTagData = treeData[0]?.originData as TagItem;
-          // 中转站始终在第一位
-          if (tagIndex === 0 && firstTagData?.static) return;
+          // 一级容器始终在第一位
+          if (tagIndex === 0 && firstTagData?.isRoot) return;
         }
         await tabListUtils.onTagDrop(
           tagIndex,

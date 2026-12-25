@@ -25,7 +25,7 @@ const zhCN = {
 
   /* 发送标签页配置 */
   'settings.showSendTargetModal': '发送标签页时-是否展示指定目录选择框：',
-  'settings.showSendTargetModal.tooltip': '若选择否，则直接发送到中转站（某些特殊页面无法触发弹窗，也会直接发送到中转站）',
+  'settings.showSendTargetModal.tooltip': '若选择否，则直接保存为一级标签组（某些特殊页面无法触发弹窗，也会直接保存到一级）',
   'settings.allowSendPinnedTabs': '发送标签页时-是否发送固定标签页到NiceTab{mark}',
   'settings.allowSendPinnedTabs.yes': '允许发送固定标签页',
   'settings.allowSendPinnedTabs.no': '不要发送固定标签页（推荐）',
@@ -41,13 +41,13 @@ const zhCN = {
   'settings.actionAutoCloseFlags': '当执行下面选中的操作时将自动关闭标签页',
   'settings.actionAutoCloseFlags.tooltip': '当[发送标签页时-是否自动关闭标签页]设置为“不要自动关闭标签页”时生效',
   'settings.createNewGroupOnSendSingleTab': '发送单个标签页时是否创建新的标签组',
-  'settings.createNewGroupOnSendSingleTab.tooltip': '若选择否，则自动发送到中转站中第一个非星标/非锁定的标签组中',
+  'settings.createNewGroupOnSendSingleTab.tooltip': '若选择否，则自动发送到一级中第一个非星标/非锁定的标签组中',
   'settings.allowDuplicateTabs': '发送标签页时-是否保留重复的标签页{mark}',
   'settings.allowDuplicateTabs.yes': '保留',
   'settings.allowDuplicateTabs.no': '去重（针对发送的标签页以及标签组合并时的标签页）',
   'settings.allowDuplicateGroups': '发送标签页时-是否保留重复的标签组{mark}',
   'settings.allowDuplicateGroups.yes': '保留',
-  'settings.allowDuplicateGroups.no': '去重（发送的标签组和中转站的标签组合并）',
+  'settings.allowDuplicateGroups.no': '去重（发送的标签组和一级中的同名标签组合并）',
 
   /* 打开标签页配置 */
   'settings.restoreInNewWindow': '是否在新窗口打开标签组{mark}',

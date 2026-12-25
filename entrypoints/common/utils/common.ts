@@ -224,13 +224,16 @@ export default {
 
 // 中转站在存储中的默认名称；未被用户重命名时，界面展示多语言文案
 export const STAGING_AREA_DEFAULT_NAME = 'Staging Area';
-// 获取分类的展示名称：中转站允许重命名，未重命名时展示多语言文案
+// 获取分类的展示名称：一级容器和未重命名的中转站展示多语言文案
 export function getTagDisplayName(
-  tag: { static?: boolean; tagName?: string } | undefined,
+  tag: { static?: boolean; isRoot?: boolean; tagName?: string } | undefined,
   stagingAreaLabel?: string,
+  rootLabel?: string,
 ): string {
-  if (!tag?.static) return tag?.tagName || '';
-  const name = tag.tagName?.trim();
-  if (name && name !== STAGING_AREA_DEFAULT_NAME) return name;
-  return stagingAreaLabel || name || STAGING_AREA_DEFAULT_NAME;
+  if (tag?.isRoot) return rootLabel || 'Top Level';
+  const name = tag?.tagName?.trim();
+  if (name === STAGING_AREA_DEFAULT_NAME || (tag?.static && !name)) {
+    return stagingAreaLabel || STAGING_AREA_DEFAULT_NAME;
+  }
+  return (tag?.static ? name : tag?.tagName) || '';
 }

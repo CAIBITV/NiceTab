@@ -22,7 +22,7 @@ import {
   ClearOutlined,
 } from '@ant-design/icons';
 // import { BiFolder, BiFolderOpen, BiFolderPlus } from 'react-icons/bi';
-import { LuFolderClosed, LuFolderOpen, LuFolderPlus } from 'react-icons/lu';
+import { LuFolderClosed, LuFolderOpen, LuFolderPlus, LuCopyPlus } from 'react-icons/lu';
 
 import type { LocaleKeys } from '~/entrypoints/common/locale';
 import type { TabItem } from '~/entrypoints/types';
@@ -96,6 +96,7 @@ export default function Home() {
     refreshTreeData,
     handleTagCreate,
     handleTagChange,
+    handleTabGroupCreate,
     handleTabItemAdd,
     handleHotkeyAction,
   } = treeDataHook || {};
@@ -256,7 +257,7 @@ export default function Home() {
   );
 
   const lockTagBtnVisible = useMemo(() => {
-    return !selectedTag.originData?.static;
+    return !selectedTag.originData?.isRoot;
   }, [selectedTag.originData]);
 
   const onLockStatusChange = async (status: boolean) => {
@@ -386,6 +387,14 @@ export default function Home() {
                     >
                       <LuFolderPlus />
                       {/* <FolderAddOutlined /> */}
+                    </StyledActionIconBtn>
+                    {/* 在一级创建标签组 */}
+                    <StyledActionIconBtn
+                      title={$fmt('home.createTabGroup')}
+                      $size="20"
+                      onClick={() => handleTabGroupCreate('0')}
+                    >
+                      <LuCopyPlus />
                     </StyledActionIconBtn>
                   </Space>
 

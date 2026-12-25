@@ -127,7 +127,11 @@ export default function TreeBatchActions({
   const nameCounts = new Map<string, number>();
   const mergeRows = mergeOpen
     ? mergeGroups.map(({ tag, group }) => {
-        const tagName = getTagDisplayName(tag, $fmt('home.stagingArea'));
+        const tagName = getTagDisplayName(
+          tag,
+          $fmt('home.stagingArea'),
+          $fmt('home.rootLevel'),
+        );
         const nameKey = JSON.stringify([tagName, group.groupName]);
         nameCounts.set(nameKey, (nameCounts.get(nameKey) ?? 0) + 1);
         return { tag, group, tagName, nameKey };

@@ -19,6 +19,7 @@ const enUS: Record<LocaleKey, string> = {
   'home.tabGroup': 'Tab Group',
   'home.tab': 'Tab',
   'home.stagingArea': 'Staging Area',
+  'home.rootLevel': 'Top Level (Uncategorized)',
   'home.tabGroupList': 'Tab Group List',
   'home.expand': 'Expand the {name}',
   'home.collapse': 'Collapse the {name}',
@@ -123,7 +124,7 @@ const enUS: Record<LocaleKey, string> = {
     <li>For more detailed information and usage tips, please refer to the "User Guide".</li>
     <li>When a tab group is locked, the group and its tabs cannot be removed or moved out. However, tabs from other tab groups can be moved into the locked group. To remove a tab group, you need to first unlock it.</li>
     <li>When a tab group is starred, it will be placed at the top of the current category. Moving other tab groups to a position before the starred tab group will automatically star them as well. If a starred tab group is moved to a position after a non-starred tab group, the star status will be automatically released.</li>
-    <li>The Staging Area is a special category, fixed at the top of the list. When sending tabs, they will be saved to the Staging Area.</li>
+    <li>Sent tabs are saved as top-level tab groups by default and shown at the top of the list. You can drag or move them into any tag, or drag groups out of a tag back to the top level.</li>
     <li>When opening a tab group, each of the tabs within the tab group will be opened in the browser. If the "Automatically remove tabs from list when opening tabs or tab group" setting is enabled, the tabs will be removed from the list after they are opened.</li>
     <li>
       <strong>Left Click</strong>: this will open a new tab and jump to it.<br>

@@ -87,6 +87,7 @@ export default class RecycleBinUtils extends TabListUtils {
       // 如果回收站中有相同的标签组，则合并标签组
       if (t.tagId === tag.tagId) {
         isTagInRecycleBin = true;
+        if (tag.isRoot) t.isRoot = true;
         for (let group of groups) {
           let isGroupInRecycleBin = false;
           for (let g of t.groupList) {

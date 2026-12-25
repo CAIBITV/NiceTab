@@ -40,10 +40,9 @@ function RenderTreeNode({ node, onAction }: RenderTreeNodeProps) {
     return node?.originData?.isLocked || node?.parentData?.isLocked;
   }, [node]);
 
-  // 是否是中转站
-  const isStaticTag = useMemo(() => {
-    return node.type === 'tag' && !!node?.originData?.static;
-  }, [node]);
+  // 是否是未重命名的旧版中转站（名称需展示多语言文案）
+  const isStagingAreaTag =
+    node.type === 'tag' && node.originData?.tagName === STAGING_AREA_DEFAULT_NAME;
 
   const tagId = useMemo(
     () => (node.type === 'tabGroup' ? (node.parentKey as string) : (node.key as string)),
@@ -107,7 +106,6 @@ function RenderTreeNode({ node, onAction }: RenderTreeNodeProps) {
 
   const { tagMenuItems } = useTagActions({
     tagId: tagId as string,
-    isStatic: node.type === 'tag' && !!node.originData?.static,
     isLocked: node.type === 'tag' && !!node.originData?.isLocked,
     groupList: node.type === 'tag' ? node.originData?.groupList : [],
     allowTagActions: defaultTagActions,
@@ -243,8 +241,8 @@ function RenderTreeNode({ node, onAction }: RenderTreeNodeProps) {
       >
         <StyledTreeNodeItem ref={nodeRef} className="tree-node-item">
           <span style={{ marginRight: '4px' }}>{node.icon}</span>
-          {isStaticTag ? (
-            <span className="tree-node-title static">
+          {isStagingAreaTag ? (
+            <span className="tree-node-title">
               <EditInput
                 value={getTagDisplayName(
                   node.originData as TagItem,
@@ -297,7 +295,7 @@ function RenderTreeNode({ node, onAction }: RenderTreeNodeProps) {
               </StyledActionIconBtn>
             </Dropdown>
 
-            {!isLocked && !isStaticTag && (
+            {!isLocked && (
               <StyledActionIconBtn
                 className="btn-remove"
                 $size="14"

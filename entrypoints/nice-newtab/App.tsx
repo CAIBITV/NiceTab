@@ -39,6 +39,7 @@ interface UnionGroupItem {
   tagId: string;
   tagName: string;
   tagStatic?: boolean;
+  tagIsRoot?: boolean;
   tagLocked?: boolean;
   groupId: string;
   groupName: string;
@@ -93,6 +94,7 @@ export default function App() {
               tagId: tag.tagId,
               tagName: tag.tagName,
               tagStatic: tag.static,
+              tagIsRoot: tag.isRoot,
               tagLocked: tag.isLocked,
               groupId: g.groupId,
               groupName: g.groupName,
@@ -286,8 +288,13 @@ export default function App() {
                       color={token.colorPrimary}
                     >
                       {getTagDisplayName(
-                        { static: group.tagStatic, tagName: group.tagName },
+                        {
+                          static: group.tagStatic,
+                          isRoot: group.tagIsRoot,
+                          tagName: group.tagName,
+                        },
                         $fmt('home.stagingArea'),
+                        $fmt('home.rootLevel'),
                       )}
                     </Tag>
                   ) : null}
